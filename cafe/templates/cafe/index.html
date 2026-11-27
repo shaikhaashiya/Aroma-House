@@ -1,0 +1,589 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aroma House</title>
+
+    <link rel="stylesheet" href="{% static 'cafe/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'cafe/css/home.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FOOTER MOBILE STYLE (pehle jaisa hi, change nahi kiya) -->
+    <style>
+@media (max-width: 768px) {
+
+    .site-footer { padding: 35px 20px 18px; }
+
+    .footer-main {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        grid-template-rows: auto auto;
+        align-items: start;
+        gap: 22px 16px;
+    }
+
+    .footer-brand {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-items: flex-start;
+    }
+
+    .footer-logo {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    .footer-coffee-image {
+        width: min(38vw, 160px);
+        height: auto;
+        aspect-ratio: 168 / 160;
+        object-fit: cover;
+    }
+
+    .footer-contact {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 9px;
+    }
+
+    .footer-links {
+        grid-column: 2;
+        grid-row: 2;
+        gap: 9px;
+    }
+
+    .footer-bottom {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding-top: 16px;
+    }
+}
+    </style>
+</head>
+
+<body class="home-page">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="topbar">
+
+            <a href="/" class="logo">
+                <span class="logo-mark">
+                    <svg class="ic" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg>
+                </span>
+                <span class="logo-text">
+                    <b>Aroma House</b>
+                    <small>specialty coffee</small>
+                </span>
+            </a>
+
+            <header class="navbar">
+                <nav>
+                    <a href="/">Home</a>
+                    <a href="#about">About</a>
+                    <a href="{% url 'menu' %}">Menu</a>
+                    <a href="{% url 'contact' %}">Contact</a>
+                </nav>
+            </header>
+
+            <a href="{% url 'reservation' %}" class="nav-book" target="_blank" rel="noopener noreferrer">Book a Table</a>
+
+        </div>
+
+        <div class="hero-main">
+
+            <div class="hero-greeting">
+                <h2>Coffee you fall in love with at first sip.</h2>
+
+                <p class="greeting-text">
+                    Specialty coffee, fresh bakes and a cozy
+                    atmosphere in the heart of the city.
+                </p>
+
+                <a href="{% url 'menu' %}" class="hero-btn">View Menu</a>
+            </div>
+
+            <ul class="hero-points">
+                <li>
+                    <span class="pt-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg></span>
+                    <span>Specialty<br>coffee</span>
+                </li>
+                <li>
+                    <span class="pt-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>
+                    <span>Made with<br>love</span>
+                </li>
+                <li>
+                    <span class="pt-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 4c0 1.5 1.5 1.5 1.5 3M12 4c0 1.5 1.5 1.5 1.5 3"/></svg></span>
+                    <span>Cozy<br>every day</span>
+                </li>
+            </ul>
+
+            <div class="hero-visual">
+
+                <div class="circle">
+                    <div class="slide">
+                        <img src="{% static 'cafe/images/coffeecup.png' %}" alt="Coffee cup">
+                    </div>
+
+                    <div class="slide">
+                        <img src="{% static 'cafe/images/co.png' %}" alt="Coffee">
+                    </div>
+
+                    <div class="slide">
+                        <img src="{% static 'cafe/images/icecream.png' %}" alt="Ice cream">
+                    </div>
+                </div>
+
+                <div class="hero-badge">
+                    <svg class="ic" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg>
+                    100%<br>Arabica
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="wave">
+            <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+                <path d="M0,60 C220,0 460,20 720,70 C980,120 1220,110 1440,40 L1440,95 C1220,160 980,165 720,115 C460,65 220,45 0,105 Z"/>
+            </svg>
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <div class="feature-item">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg>
+            <h3>Carefully Selected Beans</h3>
+            <p>Sourced only from verified plantations and specialty lots.</p>
+        </div>
+
+        <div class="feature-item">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>
+            <h3>Fresh Roasting</h3>
+            <p>We roast in small batches every single week.</p>
+        </div>
+
+        <div class="feature-item">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
+            <h3>Skilled Baristas</h3>
+            <p>Professionals who brew with passion and care.</p>
+        </div>
+
+        <div class="feature-item">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 4c0 1.5 1.5 1.5 1.5 3M12 4c0 1.5 1.5 1.5 1.5 3"/></svg>
+            <h3>Cozy Space</h3>
+            <p>Bright, calm and delicious — your place to unwind.</p>
+        </div>
+
+    </section>
+
+
+    <!-- COFFEE PRODUCTS SECTION (Popular Drinks) -->
+    <section class="coffee-products" id="products">
+
+        <div class="products-heading">
+            <h2>Popular Drinks</h2>
+            <p>Classic and signature drinks for every taste.</p>
+        </div>
+
+        <div class="products-container">
+
+            {% for product in coffee_products|slice:":3" %}
+
+            <article class="coffee-card" data-product-id="{{ product.id }}"> 
+
+                <div class="product-image">
+                    {% if product.image|slice:":4" == "http" %}
+                        <img src="{{ product.image }}" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static product.image %}" alt="{{ product.name }}">
+                    {% endif %}
+                </div>
+
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+
+                    <div class="product-bottom">
+                        <span class="product-price">₹{{ product.price }}</span>
+                        <a href="{% url 'menu' %}" class="order-btn">Order now</a>
+                    </div>
+                </div>
+
+            </article>
+
+            {% empty %}
+                <p>No coffee products available.</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="explore-more">
+            <a href="{% url 'menu' %}" class="full-menu-link">
+                View Full Menu
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- SNACKS SECTION (Recommended) -->
+    <section class="coffee-products snacks-products recommend" id="snacks">
+
+        <div class="products-heading">
+            <h2>Recommended to Try</h2>
+        </div>
+
+        <div class="products-container">
+
+            {% for product in snack_products|slice:":3" %}
+
+            <article class="coffee-card" data-product-id="{{ product.id }}">
+
+                <div class="product-image">
+                    {% if product.image|slice:":4" == "http" %}
+                        <img src="{{ product.image }}" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static product.image %}" alt="{{ product.name }}">
+                    {% endif %}
+                </div>
+
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+
+                    <div class="product-bottom">
+                        <span class="product-price">₹{{ product.price }}</span>
+                        <a href="{% url 'menu' %}" class="order-btn" aria-label="Order {{ product.name }}">+</a>
+                    </div>
+                </div>
+
+            </article>
+
+            {% empty %}
+                <p>No snacks available.</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="explore-more">
+            <a href="{% url 'menu' %}" class="full-menu-link">
+                Explore Snacks
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- ICE CREAM SECTION -->
+    <section class="coffee-products icecream-products recommend" id="icecream">
+
+        <div class="products-heading">
+            <h2>Sweet Ice Creams</h2>
+        </div>
+
+        <div class="products-container">
+
+            {% for product in icecream_products|slice:":3" %}
+
+            <article class="coffee-card" data-product-id="{{ product.id }}">  
+
+                <div class="product-image">
+                    {% if product.image|slice:":4" == "http" %}
+                        <img src="{{ product.image }}" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static product.image %}" alt="{{ product.name }}">
+                    {% endif %}
+                </div>
+
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+
+                    <div class="product-bottom">
+                        <span class="product-price">₹{{ product.price }}</span>
+                        <a href="{% url 'menu' %}" class="order-btn" aria-label="Order {{ product.name }}">+</a>
+                    </div>
+                </div>
+
+            </article>
+
+            {% empty %}
+                <p>No ice cream products available.</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="explore-more">
+            <a href="{% url 'menu' %}" class="full-menu-link">
+                Explore Ice Cream
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- BEANS BANNER -->
+    <section class="coffee-banner" id="beans">
+
+        <div class="banner-content">
+            <h2>Beans We Are Proud Of</h2>
+
+            <p>
+                We travel, choose the best, roast with care
+                and bring out the flavour in every cup.
+            </p>
+
+            <a href="{% url 'menu' %}" class="banner-btn">Choose Beans</a>
+
+            <ul class="banner-points">
+                <li>
+                    <svg class="ic" viewBox="0 0 24 24"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg>
+                    <span>Direct from<br>farmers</span>
+                </li>
+                <li>
+                    <svg class="ic" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>
+                    <span>Roasted<br>to order</span>
+                </li>
+                <li>
+                    <svg class="ic" viewBox="0 0 24 24"><path d="M7 4h10l1 4v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V8z"/><path d="M6 8h12"/></svg>
+                    <span>Fresh in<br>every pack</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="banner-beans">
+            <img src="{% static 'cafe/images/co.png' %}" alt="Aroma House coffee beans">
+        </div>
+
+    </section>
+
+
+    <!-- VISIT CARD -->
+    <section class="visit-card" id="visit">
+
+        <div class="visit-info">
+            <h3>We are waiting for you!</h3>
+            <a href="tel:9978679489">Contact No : 9978679489</a>
+            <a href="mailto:hello@aromahouse.com">hello@aromahouse.com</a>
+        </div>
+
+        <div class="visit-book">
+            <h3>Planning a visit?</h3>
+            <p>Reserve your table and enjoy fresh coffee with your favourite people.</p>
+            <a href="{% url 'reservation' %}" class="hero-btn" target="_blank" rel="noopener noreferrer">Book a Table</a>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT US SECTION (unchanged) -->
+    <section class="about-section" id="about">
+
+        <div class="about-images">
+            <img
+                src="{% static 'cafe/images/aroma_cafe.jpg' %}"
+                alt="Aroma House cafe interior"
+                class="about-image-main"
+            >
+
+            <img
+                src="{% static 'cafe/images/aroma.jpg' %}"
+                alt="Food served at Aroma House"
+                class="about-image-small"
+            >
+        </div>
+
+        <div class="about-content">
+
+            <span class="about-label">OUR STORY</span>
+
+            <h2>About <span>Aroma House</span></h2>
+
+            <p class="about-intro">
+                A Place for Coffee, Comfort & Beautiful Moments.
+            </p>
+
+            <p class="about-description">
+                Opened in 2024, Aroma House was created to bring
+                together great coffee, delicious food, and a welcoming
+                atmosphere. We aim to make every visit special,
+                whether you are catching up with friends or enjoying
+                a peaceful coffee break.
+            </p>
+
+            <p class="about-description">
+                Known for our coffee and loved for our cozy ambience,
+                Aroma House is a place where guests can relax,
+                enjoy their favourite flavours, and create beautiful
+                memories.
+            </p>
+
+            <div class="about-highlights">
+
+                <div class="about-highlight">
+                    <span class="about-number">2024</span>
+                    <span class="about-caption">Established</span>
+                </div>
+
+                <div class="about-highlight">
+                    <span class="about-number">Coffee</span>
+                    <span class="about-caption">Our Specialty</span>
+                </div>
+
+                <div class="about-highlight">
+                    <span class="about-number">Guest Love</span>
+                    <span class="about-caption">Our Motivation</span>
+                </div>
+
+            </div>
+
+            <a href="{% url 'menu' %}" class="about-button">
+                Explore Our Menu ↗
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER (unchanged) -->
+    <footer class="site-footer" id="contact">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="/" class="footer-logo">AROMA <span>HOUSE</span></a>
+
+                <img
+                    class="footer-coffee-image"
+                    src="{% static 'cafe/images/coffeecup1.png' %}"
+                    alt="Freshly brewed coffee cup"
+                >
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+                <a href="/">Home</a>
+                <a href="{% url 'menu' %}">Our Menu</a>
+                <a href="#about">About Us</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Visit Aroma House</h3>
+                <p>Contact No : 9978679489</p>
+                <p>Fresh coffee. Beautiful moments.</p>
+
+                <a href="mailto:hello@aromahouse.com">
+                    hello@aromahouse.com
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Aroma House. All rights reserved.</p>
+
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/aroma_cafe_09?mdxt=MTc1cnZjY2lnZnM0Mg==" aria-label="Instagram">ig</a>
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Pinterest">E</a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!-- ORDER SHEET / CART (unchanged) -->
+    <div class="sheet-overlay" id="sheetOverlay" aria-hidden="true">
+
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+
+            <div id="sheetForm">
+
+                <div class="sheet-head">
+                    <h2 id="sheetTitle">
+                        Your Order <b id="sheetCount">0</b>
+                    </h2>
+
+                    <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">×</button>
+                </div>
+
+                <div class="invoice">
+                    <h3>Invoice</h3>
+                    <ul class="invoice-list" id="cartList"></ul>
+                </div>
+
+                <div class="pay-summary">
+                    <h3>Payment Summary</h3>
+
+                    <div class="pay-row">
+                        <span>Sub Total</span>
+                        <strong id="subTotal">₹0.00</strong>
+                    </div>
+
+                    <div class="pay-row">
+                        <span>Tax (5%)</span>
+                        <strong id="taxAmount">₹0.00</strong>
+                    </div>
+
+                    <div class="pay-row total">
+                        <span>Total Payment</span>
+                        <strong id="totalAmount">₹0.00</strong>
+                    </div>
+                </div>
+
+                <div class="pay-options" id="payOptions">
+
+                    <h3>How Would You Like Your Order?</h3>
+
+                    <button class="pay-option" type="button" data-pay="Dine-in" aria-checked="false">
+                        <span class="po-dot"></span>
+                        <span class="po-text">
+                            <strong>Dine-in</strong>
+                            <small>Enjoy your food at Aroma House. Your order will be served at your table.</small>
+                        </span>
+                    </button>
+
+                    <button class="pay-option" type="button" data-pay="Checkout" aria-checked="false">
+                        <span class="po-dot"></span>
+                        <span class="po-text">
+                            <strong>Checkout</strong>
+                            <small>Order from home and get your food delivered.</small>
+                        </span>
+                    </button>
+
+                    <p class="pay-error" id="payError" hidden>
+                        Please select Dine-in or Checkout to continue.
+                    </p>
+
+                </div>
+
+                <button class="continue-btn" id="placeOrder" type="button">
+                    Continue
+                </button>
+
+            </div>
+        </section>
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{% static 'cafe/js/chatboat.js' %}"></script>
+    <script src="{% static 'cafe/js/script.js' %}"></script>
+
+</body>
+</html>

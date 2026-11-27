@@ -1,0 +1,516 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aroma House | Checkout</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'cafe/css/checkout.css' %}">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- JavaScript -->
+    <script src="{% static 'cafe/js/checkout.js' %}" defer></script>
+
+</head>
+
+<body>
+
+<main class="checkout">
+
+    <!-- CHECKOUT PROGRESS -->
+    <div class="progress">
+
+        <div class="progress-step active" data-step="1">
+            <div class="step-circle">
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <span>Delivery</span>
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-step" data-step="2">
+            <div class="step-circle">
+                <i class="fa-regular fa-credit-card"></i>
+            </div>
+            <span>Payment</span>
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-step" data-step="3">
+            <div class="step-circle">
+                <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <span>Review Order</span>
+        </div>
+
+    </div>
+
+
+    <div class="checkout-layout">
+
+        <!-- LEFT: CHECKOUT FORM -->
+        <section class="main-card">
+
+            <!-- STEP 1: DELIVERY DETAILS -->
+            <div class="checkout-step active" id="step1">
+
+                <div class="section-header">
+
+                    <div class="section-icon">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+
+                    <div>
+                        <span class="section-number">STEP 01</span>
+                        <h1>Delivery Details</h1>
+                        <p>Where should we deliver your order?</p>
+                    </div>
+
+                </div>
+
+                  <form id="deliveryForm">
+                    {% csrf_token %}
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="fullName">
+                                Full Name <span>*</span>
+                            </label>
+
+                            <input
+                                id="fullName"
+                                type="text"
+                                placeholder="Enter your full name"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="field">
+                            <label for="phone">
+                                Phone Number <span>*</span>
+                            </label>
+
+                            <input
+                                id="phone"
+                                type="tel"
+                                inputmode="numeric"
+                                placeholder="10-digit mobile number"
+                                pattern="[6-9][0-9]{9}"
+                                maxlength="10"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="field full">
+                            <label for="address">
+                                Full Address <span>*</span>
+                            </label>
+
+                            <input
+                                id="address"
+                                type="text"
+                                placeholder="House no., street, area, landmark"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="field">
+                            <label for="city">
+                                City <span>*</span>
+                            </label>
+
+                            <input
+                                id="city"
+                                type="text"
+                                placeholder="Your city"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="field">
+                            <label for="pincode">
+                                PIN Code <span>*</span>
+                            </label>
+
+                            <input
+                                id="pincode"
+                                type="text"
+                                inputmode="numeric"
+                                placeholder="6-digit PIN"
+                                pattern="[0-9]{6}"
+                                maxlength="6"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="field full">
+                            <label for="instructions">
+                                Delivery Instructions
+                                <small>(Optional)</small>
+                            </label>
+
+                            <textarea
+                                id="instructions"
+                                rows="3"
+                                placeholder="Any special instructions for delivery?"
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+
+                    <button class="primary-btn" type="submit">
+                        Continue to Payment
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+
+                <div class="secure-note">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Prepared with care. Delivered with love.</span>
+                </div>
+
+            </div>
+
+
+            <!-- STEP 2: PAYMENT -->
+            <div class="checkout-step" id="step2">
+
+                <div class="section-header">
+
+                    <div class="section-icon">
+                        <i class="fa-regular fa-credit-card"></i>
+                    </div>
+
+                    <div>
+                        <span class="section-number">STEP 02</span>
+                        <h1>Payment Method</h1>
+                        <p>Select your preferred payment option.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="payment-options">
+
+                    <label class="payment-option selected">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="cod"
+                            checked
+                        >
+
+                        <span class="payment-symbol">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </span>
+
+                        <span class="payment-description">
+                            <strong>Cash on Delivery</strong>
+                            <small>Pay when your order arrives.</small>
+                        </span>
+
+                        <i class="fa-regular fa-circle-check payment-check"></i>
+
+                    </label>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="online"
+                        >
+
+                        <span class="payment-symbol">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+
+                        <span class="payment-description">
+                            <strong>Online Payment</strong>
+                            <small>UPI, debit card and credit card.</small>
+                        </span>
+
+                        <i class="fa-regular fa-circle-check payment-check"></i>
+
+                    </label>
+
+                </div>
+
+
+                <div class="payment-info" id="paymentInfo">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Cash on Delivery is selected.
+                </div>
+
+
+                <div class="button-row">
+
+                    <button
+                        class="secondary-btn"
+                        type="button"
+                        onclick="goToStep(1)"
+                    >
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back
+                    </button>
+
+
+                    <button
+                        class="primary-btn"
+                        type="button"
+                        id="toReview"
+                    >
+                        Review Order
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 3: REVIEW ORDER -->
+            <div class="checkout-step" id="step3">
+
+                <div class="section-header">
+
+                    <div class="section-icon">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+
+                    <div>
+                        <span class="section-number">STEP 03</span>
+                        <h1>Review Order</h1>
+                        <p>Please check your details before confirming.</p>
+                    </div>
+
+                </div>
+
+                <div class="review-card">
+
+                    <div class="review-heading">
+
+                        <h3>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Delivery Details
+                        </h3>
+
+                        <button
+                            type="button"
+                            class="edit-btn"
+                            onclick="goToStep(1)"
+                        >
+                            Edit
+                        </button>
+
+                    </div>
+
+                    <p id="reviewName"></p>
+                    <p id="reviewPhone"></p>
+                    <p id="reviewAddress"></p>
+                    <p id="reviewInstructions"></p>
+
+                </div>
+
+
+                <div class="review-card">
+
+                    <div class="review-heading">
+
+                        <h3>
+                            <i class="fa-regular fa-credit-card"></i>
+                            Payment
+                        </h3>
+
+                        <button
+                            type="button"
+                            class="edit-btn"
+                            onclick="goToStep(2)"
+                        >
+                            Edit
+                        </button>
+
+                    </div>
+
+                    <p id="reviewPayment">Cash on Delivery</p>
+
+                </div>
+
+
+                <div class="review-total">
+                    <span>Total to Pay</span>
+                    <strong id="reviewTotal">₹0</strong>
+                </div>
+
+
+                <div class="button-row">
+
+                    <button
+                        class="secondary-btn"
+                        type="button"
+                        onclick="goToStep(2)"
+                    >
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back
+                    </button>
+
+                    <button
+                    class="primary-btn"
+                    type="button"
+                    id="confirmOrder"
+                    data-order-url="{% url 'place_checkout_order' %}"
+>
+                    Confirm Order
+                    <i class="fa-solid fa-check"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDER SUCCESS -->
+            <div class="checkout-step" id="successStep">
+
+                <div class="success-content">
+
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <h1>Thank You!</h1>
+                <p>
+                Your order has been placed successfully!
+                We will prepare it with care and deliver it to you.
+                </p>
+
+
+                    <div class="review-total">
+                        <span>Order Total</span>
+                        <strong id="successTotal">₹0</strong>
+                    </div>
+
+
+                    <!-- <button
+                        class="primary-btn"
+                        type="button"
+                        onclick="window.location.href='{% url 'menu' %}'"
+                    > -->
+                    <a href="{% url 'menu' %}" class="primary-btn">
+    Back to Menu
+</a>
+                        <!-- Back to Menu
+                    </button> -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT: ORDER SUMMARY -->
+        <aside class="summary-card">
+
+            <div class="summary-header">
+
+                <div>
+                    <span class="summary-label">YOUR SELECTION</span>
+                    <h2>Order Summary</h2>
+                </div>
+
+
+                <a href="{% url 'menu' %}" class="edit-cart">
+                    Edit Cart
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+
+            </div>
+
+
+            <!-- Cart items are rendered by checkout.js -->
+            <div id="cartItems"></div>
+
+
+            <div class="gift-note">
+
+                <div class="gift-icon">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+
+                <div>
+                    <strong>A little treat for you</strong>
+                    <p>Freshly made, especially for you.</p>
+                </div>
+
+            </div>
+
+
+            <!-- PRICE BREAKDOWN -->
+            <div class="price-breakdown">
+
+                <div class="price-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0.00</span>
+                </div>
+
+
+                <div class="price-row">
+                    <span>Delivery Fee</span>
+                    <span id="deliveryFee">₹0.00</span>
+                </div>
+
+
+                <!-- Tax row is added automatically by checkout.js -->
+
+
+                <div class="price-row total-row">
+                    <strong>Total Amount</strong>
+                    <strong id="grandTotal">₹0.00</strong>
+                </div>
+
+            </div>
+
+
+            <div class="fresh-note">
+
+                <i class="fa-solid fa-leaf"></i>
+
+                <div>
+                    <strong>Made fresh, just for you.</strong>
+                    <p>Your favourites will be prepared with care.</p>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+</body>
+</html>

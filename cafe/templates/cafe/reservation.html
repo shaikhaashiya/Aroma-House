@@ -1,0 +1,529 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aroma House | Reservation</title>
+
+    <link rel="stylesheet" href="{% static 'cafe/css/reservation.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="{% static 'cafe/js/reservation.js' %}" defer></script>
+</head>
+
+<body>
+
+<main class="dinein">
+
+    <!-- PROGRESS -->
+
+    <div class="progress">
+
+        <div class="progress-step active" data-step="1">
+            <div class="step-circle">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <span>Reservation</span>
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-step" data-step="2">
+            <div class="step-circle">
+                <i class="fa-solid fa-chair"></i>
+            </div>
+            <span>Preferences</span>
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-step" data-step="3">
+            <div class="step-circle">
+                <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <span>Review Booking</span>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN TWO COLUMN LAYOUT -->
+
+    <div class="dinein-layout">
+
+        <!-- LEFT RESERVATION SECTION -->
+
+        <section class="main-card">
+
+            <!-- STEP 1: RESERVATION -->
+
+            <div class="booking-step active" id="step1">
+
+                <div class="section-header">
+
+                    <div class="section-icon">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <div>
+                        <span class="section-number">STEP 01</span>
+                        <h1>Reserve Your Table</h1>
+                        <p>Choose your preferred date and time.</p>
+                    </div>
+
+                </div>
+
+
+                <form
+                    id="reservationForm"
+                    data-reservation-url="{% url 'place_reservation' %}"
+                >
+
+                    {% csrf_token %}
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="guestName">Full Name <span>*</span></label>
+                            <input
+                                type="text"
+                                id="guestName"
+                                placeholder="Enter your full name"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="guestPhone">Phone Number <span>*</span></label>
+                            <input
+                                type="tel"
+                                id="guestPhone"
+                                placeholder="10-digit mobile number"
+                                pattern="[6-9][0-9]{9}"
+                                maxlength="10"
+                                inputmode="numeric"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="bookingDate">Reservation Date <span>*</span></label>
+                            <input
+                                type="date"
+                                id="bookingDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="bookingTime">Reservation Time <span>*</span></label>
+
+                            <select id="bookingTime" required>
+                                <option value="">Select time</option>
+                                <option>10:00 AM</option>
+                                <option>11:00 AM</option>
+                                <option>12:00 PM</option>
+                                <option>01:00 PM</option>
+                                <option>02:00 PM</option>
+                                <option>03:00 PM</option>
+                                <option>04:00 PM</option>
+                                <option>05:00 PM</option>
+                                <option>06:00 PM</option>
+                                <option>07:00 PM</option>
+                                <option>08:00 PM</option>
+                                <option>09:00 PM</option>
+                            </select>
+                        </div>
+
+                        <div class="field full">
+                            <label for="guests">Number of Guests <span>*</span></label>
+
+                            <select id="guests" required>
+                                <option value="">Select guests</option>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5 Guests</option>
+                                <option value="6">6 Guests</option>
+                                <option value="7">7 Guests</option>
+                                <option value="8">8 Guests</option>
+                                <option value="9">9 Guests</option>
+                                <option value="10">10 Guests</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn" type="submit">
+                        Continue to Preferences
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <div class="secure-note">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Good food, great moments, beautiful memories.</span>
+                </div>
+
+            </div>
+
+
+            <!-- STEP 2: PREFERENCES -->
+
+            <div class="booking-step" id="step2">
+
+                <div class="section-header">
+
+                    <div class="section-icon">
+                        <i class="fa-solid fa-chair"></i>
+                    </div>
+
+                    <div>
+                        <span class="section-number">STEP 02</span>
+                        <h1>Seating Preferences</h1>
+                        <p>Make your dining experience special.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="preference-group">
+
+                    <label class="preference-label">Choose Your Seating</label>
+
+                    <div class="seating-options">
+
+                        <label class="seating-option selected">
+                            <input type="radio" name="seating" value="Indoor" checked>
+                            <i class="fa-solid fa-couch"></i>
+                            <strong>Indoor</strong>
+                            <small>Comfortable indoor seating</small>
+                        </label>
+
+                        <label class="seating-option">
+                            <input type="radio" name="seating" value="Outdoor">
+                            <i class="fa-solid fa-tree"></i>
+                            <strong>Outdoor</strong>
+                            <small>Enjoy the open atmosphere</small>
+                        </label>
+
+                        <label class="seating-option">
+                            <input type="radio" name="seating" value="Window">
+                            <i class="fa-solid fa-window-maximize"></i>
+                            <strong>Window</strong>
+                            <small>A lovely window-side view</small>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="preference-group">
+
+                    <label class="preference-label" for="occasion">
+                        Special Occasion
+                    </label>
+
+                    <select id="occasion">
+                        <option value="No special occasion">No special occasion</option>
+                        <option value="Birthday">Birthday</option>
+                        <option value="Anniversary">Anniversary</option>
+                        <option value="Family Gathering">Family Gathering</option>
+                        <option value="Date">Date</option>
+                        <option value="Other Celebration">Other Celebration</option>
+                    </select>
+
+                </div>
+
+
+                <div class="preference-group">
+
+                    <label class="preference-label" for="specialRequests">
+                        Special Requests <small>(Optional)</small>
+                    </label>
+
+                    <textarea
+                        id="specialRequests"
+                        rows="4"
+                        placeholder="Any special requests for your dining experience?"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="button-row">
+
+                    <button class="secondary-btn" type="button" onclick="goToStep(1)">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back
+                    </button>
+
+                    <button class="primary-btn" type="button" id="toReview">
+                        Review Booking
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 3: REVIEW -->
+
+            <div class="booking-step" id="step3">
+
+                <div class="section-header">
+
+                    <div class="section-icon">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+
+                    <div>
+                        <span class="section-number">STEP 03</span>
+                        <h1>Review Your Booking</h1>
+                        <p>Please check your reservation details.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="review-card">
+
+                    <div class="review-heading">
+                        <h3>
+                            <i class="fa-solid fa-user"></i>
+                            Guest Details
+                        </h3>
+
+                        <button type="button" class="edit-btn" onclick="goToStep(1)">
+                            Edit
+                        </button>
+                    </div>
+
+                    <p id="reviewName"></p>
+                    <p id="reviewPhone"></p>
+
+                </div>
+
+
+                <div class="review-card">
+
+                    <div class="review-heading">
+                        <h3>
+                            <i class="fa-solid fa-calendar-check"></i>
+                            Reservation Details
+                        </h3>
+
+                        <button type="button" class="edit-btn" onclick="goToStep(1)">
+                            Edit
+                        </button>
+                    </div>
+
+                    <p id="reviewDate"></p>
+                    <p id="reviewTime"></p>
+                    <p id="reviewGuests"></p>
+
+                </div>
+
+
+                <div class="review-card">
+
+                    <div class="review-heading">
+                        <h3>
+                            <i class="fa-solid fa-chair"></i>
+                            Preferences
+                        </h3>
+
+                        <button type="button" class="edit-btn" onclick="goToStep(2)">
+                            Edit
+                        </button>
+                    </div>
+
+                    <p id="reviewSeating"></p>
+                    <p id="reviewOccasion"></p>
+                    <p id="reviewRequests"></p>
+
+                </div>
+
+
+                <div class="review-total">
+                    <span>Reservation Type</span>
+                    <strong>Dine In</strong>
+                </div>
+
+
+                <div class="button-row">
+
+                    <button class="secondary-btn" type="button" onclick="goToStep(2)">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back
+                    </button>
+
+                    <button class="primary-btn" type="button" id="confirmBooking">
+                        Confirm Booking
+                        <i class="fa-solid fa-check"></i>
+                    </button>
+
+                </div>
+
+                <p class="demo-note">
+                    Your reservation request will be submitted to Aroma House.
+                    Final confirmation is subject to availability.
+                </p>
+
+            </div>
+
+
+            <!-- SUCCESS SCREEN -->
+
+            <div class="booking-step" id="successStep">
+
+                <div class="success-content">
+
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <span class="success-label">REQUEST SUBMITTED</span>
+
+                    <h1>Reservation Request Received!</h1>
+
+                    <p>
+                        Your reservation request has been successfully submitted.
+                        Our team will review your request and confirm your table.
+                        We look forward to welcoming you to Aroma House.
+                    </p>
+
+                    <div class="success-details">
+                        <span>Booking Reference</span>
+                        <strong id="bookingReference"></strong>
+                    </div>
+
+                    <div class="success-details">
+                        <span>Reservation Date</span>
+                        <strong id="successDate"></strong>
+                    </div>
+
+                    <div class="success-details">
+                        <span>Reservation Time</span>
+                        <strong id="successTime"></strong>
+                    </div>
+
+                    <a href="{% url 'home' %}" class="primary-btn">
+                        <i class="fa-solid fa-house"></i>
+                        Back to Home
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT RESERVATION SUMMARY -->
+
+        <aside class="summary-card">
+
+            <div class="summary-header">
+
+                <div>
+                    <span class="summary-label">YOUR EXPERIENCE</span>
+                    <h2>Reservation Summary</h2>
+                </div>
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-mug-hot"></i>
+                </div>
+
+            </div>
+
+
+            <div class="summary-image">
+                <img
+                    src="{% static 'cafe/images/aroma_cafe.jpg' %}"
+                    alt="Beautiful restaurant dining area"
+                >
+            </div>
+
+
+            <div class="summary-details">
+
+                <div class="summary-item">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <div>
+                        <small>Reservation Date</small>
+                        <strong id="summaryDate">Not selected</strong>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <i class="fa-regular fa-clock"></i>
+                    <div>
+                        <small>Reservation Time</small>
+                        <strong id="summaryTime">Not selected</strong>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <i class="fa-solid fa-users"></i>
+                    <div>
+                        <small>Number of Guests</small>
+                        <strong id="summaryGuests">Not selected</strong>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <i class="fa-solid fa-chair"></i>
+                    <div>
+                        <small>Seating Preference</small>
+                        <strong id="summarySeating">Indoor</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="gift-note">
+
+                <div class="gift-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <div>
+                    <strong>Moments Made Special</strong>
+                    <p>Every visit deserves a beautiful experience.</p>
+                </div>
+
+            </div>
+
+
+            <div class="summary-footer">
+
+                <i class="fa-solid fa-leaf"></i>
+
+                <div>
+                    <strong>Welcome to Aroma House</strong>
+                    <p>Fresh flavours, warm hospitality and happy moments.</p>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+</body>
+</html>

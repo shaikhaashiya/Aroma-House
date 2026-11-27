@@ -1,0 +1,537 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma House | Our Menu</title>
+    <link rel="stylesheet" href="{% static 'cafe/css/menu.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+@media (max-width: 640px) {
+
+  .main-content { padding: 16px 12px 20px; }
+
+  .topbar { margin-bottom: 20px; gap: 8px; }
+  .mobile-brand { font-size: 18px; white-space: nowrap; }
+  .top-actions { gap: 6px; }
+  .top-cart { padding: 8px 10px; gap: 6px; font-size: 11px; white-space: nowrap; }
+
+  .menu-intro { min-height: 0; gap: 16px; padding: 20px 16px; }
+  .menu-intro h1 { font-size: 28px; }
+  .intro-image { height: 180px; }
+
+  .search-box input { font-size: 16px; }
+  .filter-panel select { font-size: 16px; }
+  .filter-panel { right: 0; left: auto; width: min(340px, calc(100vw - 24px)); }
+
+  .categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 15px -12px 0;
+    padding: 2px 12px 6px;
+    scrollbar-width: none;
+  }
+  .categories::-webkit-scrollbar { display: none; }
+  .category { flex-shrink: 0; white-space: nowrap; }
+
+  /* PRODUCTS: 2 columns, sab images same size */
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+  .product-card { padding: 6px; border-radius: 12px; }
+  .product-card:hover { transform: none; }
+
+  .product-image { aspect-ratio: 1 / 1; border-radius: 9px; }
+  .product-image > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .product-tag { top: 6px; left: 6px; padding: 3px 6px; font-size: 7px; }
+  .heart-button { top: 6px; right: 6px; width: 26px; height: 26px; font-size: 17px; }
+
+  .product-info { padding: 10px 2px 2px; }
+  .product-title-row { flex-direction: column; gap: 2px; }
+  .product-title-row h3 { font-size: 14px; }
+  .price { font-size: 13px; }
+  .product-description {
+    min-height: 0;
+    font-size: 10px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .product-bottom { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 9px; }
+  .rating { font-size: 10px; }
+  .add-button { width: 100%; padding: 8px; }
+
+  .cart-bar { bottom: 10px; padding: 10px 14px 10px 10px; }
+  .cb-left img { width: 40px; height: 40px; }
+  .cb-count, .cb-continue { font-size: 15px; }
+
+  .sheet { max-height: 92dvh; padding: 18px 14px 16px; }
+  .invoice, .pay-summary { padding: 12px; }
+  .invoice-item { grid-template-columns: 50px minmax(0, 1fr) auto; gap: 10px; }
+  .invoice-item img { width: 50px; height: 50px; }
+  .var-options { max-height: 48dvh; }
+
+  .toast { width: max-content; max-width: calc(100vw - 32px); text-align: center; }
+}
+
+@media (max-width: 360px) {
+  .product-title-row h3 { font-size: 13px; }
+  .top-cart { padding: 8px; }
+  .mobile-brand { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="{% url 'home' %}" class="brand">
+            <span class="brand-name">Aroma <b>House</b></span>
+        </a>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Home Page</span>
+            </a>
+
+            <a href="{% url 'menu' %}" class="nav-link active">
+                <span class="nav-icon">▤</span>
+                <span>Our Menu</span>
+            </a>
+<!-- 
+            <a href="#" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Order History</span>
+            </a> -->
+
+            <a href="#popular" class="nav-link">
+                <span class="nav-icon">♡</span>
+                <span>Favourites</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-note">
+            <span class="note-icon">✦</span>
+            <h3>A little coffee,<br>a lot of happiness.</h3>
+            <p>Your favourite corner for coffee and comfort.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="open-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>We're brewing!</strong>
+                    <small>Freshness in every cup</small>
+                </div>
+            </div>
+            <a href="{% url 'home' %}" class="back-home">← Back to Home</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN MENU CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="mobile-brand">Aroma House</div>
+
+            <div class="breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <span class="breadcrumb-divider">/</span>
+                <a href="{% url 'menu' %}"><strong>Our Menu</strong></a>
+            </div>
+
+            <div class="top-actions">
+                <button type="button" class="top-cart top-dinein" id="dineInBtn" aria-pressed="false">
+                    <span>🍽</span>
+                    <span>Dine-in</span>
+                </button>
+
+                <button type="button" class="top-cart" data-open-cart>
+                    <span>🛍</span>
+                    <span>My Cart</span>
+                    <b class="top-count" id="topCartCount" style="display:none">0</b>
+                </button>
+            </div>
+        </header>
+
+
+        <!-- MENU INTRO -->
+        <section class="menu-intro">
+            <div class="intro-text">
+                <p class="overline">MADE WITH LOVE, SERVED WITH WARMTH</p>
+                <h1>Find your perfect<br><em>coffee moment.</em></h1>
+                <p class="intro-description">
+                    From your morning coffee to an evening treat,
+                    discover something special at Aroma House.
+                </p>
+            </div>
+
+            <div class="intro-image">
+                <img
+                    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85"
+                    alt="Freshly brewed coffee at Aroma House">
+                <div class="image-caption">
+                    <span>✦</span>
+                    <div>
+                        <strong>Freshly brewed</strong>
+                        <small>Made just for you</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SEARCH AND FILTER -->
+        <section class="menu-toolbar">
+            <div class="section-heading">
+                <div>
+                    <p class="overline">A TASTE OF COMFORT</p>
+                    <h2>Explore our menu</h2>
+                </div>
+                <span class="menu-total">{{ products|length }} delicious choices</span>
+            </div>
+
+            <div class="toolbar-controls">
+                <label class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input type="search" id="searchInput" placeholder="Search your favourite...">
+                </label>
+
+                <div class="filter-wrap">
+                    <button class="filter-button" id="filterBtn" type="button" aria-expanded="false" aria-controls="filterPanel">
+                        <span>☷</span> Filter
+                        <b class="filter-badge" id="filterBadge" style="display:none">0</b>
+                        <span class="fb-arrow" aria-hidden="true">▾</span>
+                    </button>
+
+                    <div class="filter-panel" id="filterPanel">
+                        <div class="fp-head">
+                            <strong>Filter &amp; Sort</strong>
+                            <button class="fp-close" id="filterClose" type="button" aria-label="Close filter">×</button>
+                        </div>
+
+                        <div class="fp-section">
+                            <span class="fp-label">Category</span>
+                            <div class="fp-categories" id="filterCategories" role="radiogroup" aria-label="Category">
+                                <button class="fp-cat active" type="button" role="radio" data-filter="all"><strong>All Items</strong><span>32</span></button>
+                                <button class="fp-cat" type="button" role="radio" data-filter="coffee"><strong>Coffee</strong><span>8</span></button>
+                                <button class="fp-cat" type="button" role="radio" data-filter="icecream"><strong>Ice Cream</strong><span>8</span></button>
+                                <button class="fp-cat" type="button" role="radio" data-filter="snacks"><strong>Snacks</strong><span>8</span></button>
+                                <button class="fp-cat" type="button" role="radio" data-filter="desserts"><strong>Desserts</strong><span>8</span></button>
+                            </div>
+                        </div>
+
+                        <label>Sort by
+                            <select id="sortSelect">
+                                <option value="default">Menu order</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="rating-desc">Top Rated</option>
+                                <option value="name-asc">Name: A to Z</option>
+                            </select>
+                        </label>
+
+                        <label>Price range
+                            <select id="priceSelect">
+                                <option value="all">All prices</option>
+                                <option value="under-100">Under ₹100</option>
+                                <option value="100-150">₹100 - ₹150</option>
+                                <option value="150-200">₹150 - ₹200</option>
+                                <option value="over-200">Above ₹200</option>
+                            </select>
+                        </label>
+
+                        <label>Rating
+                            <select id="ratingSelect">
+                                <option value="all">All ratings</option>
+                                <option value="4.5">4.5 &amp; above</option>
+                                <option value="4">4.0 &amp; above</option>
+                            </select>
+                        </label>
+
+                        <div class="fp-actions">
+                            <button class="fp-reset" id="filterReset" type="button">Reset</button>
+                            <button class="fp-apply" id="filterApply" type="button">Show 32 items</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="categories">
+                <button class="category active" type="button" data-filter="all">All Items</button>
+                <button class="category" type="button" data-filter="coffee">☕ Coffee</button>
+                <button class="category" type="button" data-filter="icecream">🍨 Ice Cream</button>
+                <button class="category" type="button" data-filter="snacks">🥪 Snacks</button>
+                <button class="category" type="button" data-filter="desserts">🍰 Desserts</button>
+            </div>
+        </section>
+
+
+        <!-- FEATURED MENU -->
+        <section class="products-section" id="popular">
+
+            <div class="products-heading">
+                <h2>Customer favourites <span>✦</span></h2>
+                <p>Little delights that make every day better.</p>
+            </div>
+
+            
+               
+<div class="product-grid">
+
+    {% for product in products %}
+
+    <article class="product-card"
+    data-id="{{ product.id }}"
+    data-name="{{ product.name }}"
+    data-price="{{ product.price }}"
+    data-category="{% if product.category == 'Ice Cream' %}icecream{% else %}{{ product.category|lower }}{% endif %}"
+    data-category-name="{{ product.category }}">
+
+        <div class="product-image">
+
+            {% if product.image|slice:":4" == "http" %}
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+            {% else %}
+                <img src="{% static product.image %}" alt="{{ product.name }}">
+            {% endif %}
+
+            {% if product.tag %}
+                <span class="product-tag">{{ product.tag }}</span>
+            {% endif %}
+
+            <button type="button"
+                    class="heart-button"
+                    aria-label="Add to favourites">
+                ♡
+            </button>
+
+        </div>
+
+        <div class="product-info">
+
+            <span class="product-category">
+                {{ product.category }}
+            </span>
+
+            <div class="product-title-row">
+                <h3>{{ product.name }}</h3>
+                <span class="price">₹{{ product.price }}</span>
+            </div>
+
+            <p class="product-description">
+                {{ product.description }}
+            </p>
+
+            <div class="product-bottom">
+
+                <span class="rating">
+                    ★ {{ product.rating }} ({{ product.review_count }}+)
+                </span>
+
+                <button type="button" class="add-button">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    {% empty %}
+
+    <p class="empty-message">
+        No products available right now.
+    </p>
+
+    {% endfor %}
+
+    <div id="emptyState" style="display:none;">
+        <p>No items found. Try another search.</p>
+    </div>
+
+</div>
+
+
+
+            </div>
+        <footer class="main-footer">
+            <div class="footer-brand">Aroma House</div>
+            <p>Good coffee. Good food. Good moments.</p>
+            <span>© 2026 Aroma House · Crafted with care</span>
+        </footer>
+
+
+        <!-- CONTINUE BAR (shows after an item is added) -->
+        <div class="cart-bar" id="cartBar" role="button" tabindex="0" aria-label="Continue to your order">
+            <div class="cb-left">
+                <img id="cbImage" src="" alt="">
+                <div>
+                    <span class="cb-count" id="cbCount">1 item added</span>
+                    <span class="cb-total" id="cbTotal">₹0</span>
+                </div>
+            </div>
+            <button class="cb-continue" id="continueBtn" type="button">
+                Continue <span aria-hidden="true">›</span>
+            </button>
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ORDER SHEET -->
+<div class="sheet-overlay" id="sheetOverlay">
+
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+
+        <div id="sheetForm">
+
+            <!-- Header -->
+            <div class="sheet-head">
+                <h2 id="sheetTitle">
+                    Your Order <b id="sheetCount">0</b>
+                </h2>
+
+                <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">
+                    ×
+                </button>
+            </div>
+
+            <!-- Invoice -->
+            <div class="invoice">
+                <h3>Invoice</h3>
+                <ul class="invoice-list" id="cartList"></ul>
+            </div>
+
+            <!-- Payment Summary -->
+            <div class="pay-summary">
+                <h3>Payment Summary</h3>
+
+                <div class="pay-row">
+                    <span>Sub Total</span>
+                    <strong id="subTotal">₹0.00</strong>
+                </div>
+
+                <div class="pay-row">
+                    <span>Tax (5%)</span>
+                    <strong id="taxAmount">₹0.00</strong>
+                </div>
+
+                <div class="pay-row total">
+                    <span>Total Payment</span>
+                    <strong id="totalAmount">₹0.00</strong>
+                </div>
+            </div>
+
+            <!-- Order Type -->
+            <div class="pay-options" id="payOptions">
+
+                <h3>How Would You Like Your Order?</h3>
+
+                <!-- Dine-in -->
+                <button class="pay-option" type="button"
+                    data-pay="Dine-in" role="radio" aria-checked="false">
+
+                    <span class="po-dot"></span>
+
+                    <span class="po-text">
+                        <strong>Dine-in</strong>
+                        <small>
+                            Enjoy your food at Aroma House.
+                            Your order will be served at your table.
+                        </small>
+                    </span>
+                </button>
+
+                <!-- Checkout -->
+                <button class="pay-option" type="button"
+                    data-pay="Check out" role="radio" aria-checked="false">
+
+                    <span class="po-dot"></span>
+
+                    <span class="po-text">
+                        <strong>Checkout</strong>
+                        <small>
+                            Order from home and get your food delivered.
+                        </small>
+                    </span>
+                </button>
+
+                <p class="pay-error" id="payError" hidden>
+                    Please select Dine-in or Checkout to continue.
+                </p>
+
+            </div>
+
+            <!-- Continue Button -->
+            <button class="order-btn" id="placeOrder" type="button">
+                Continue
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- VARIANT PICKER -->
+<div class="sheet-overlay" id="variantOverlay">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="variantTitle">
+        <div class="sheet-head">
+            <h2 id="variantTitle">Choose your option</h2>
+            <button class="sheet-close" id="variantClose" type="button" aria-label="Close">×</button>
+        </div>
+
+        <div class="pay-options var-options" id="variantOptions"></div>
+
+        <button class="order-btn" id="variantAdd" type="button">Add to Cart</button>
+    </section>
+</div>
+
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- Django page links (JS inhe use karti hai) -->
+ {{ variant_data|json_script:"aroma-variants" }}
+
+<script>
+    window.AROMA_URLS = {
+        dinein: "{% url 'dinein' %}",
+        checkout: "{% url 'checkout' %}",
+        cartSession: "{% url 'cart_session' %}"
+    };
+
+    const variantElement = document.getElementById("aroma-variants");
+
+    window.AROMA_VARIANTS = JSON.parse(variantElement.textContent);
+</script>
+<script src="{% static 'cafe/js/menu.js' %}"></script>
+
+</body>
+</html>

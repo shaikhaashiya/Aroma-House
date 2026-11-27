@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aroma House | Dine-In</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'cafe/css/checkout.css' %}">
+    <link rel="stylesheet" href="{% static 'cafe/css/dinein.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="{% static 'cafe/js/dinein.js' %}" defer></script>
+</head>
+
+<body>
+
+<main class="checkout">
+
+    <!-- PROGRESS -->
+    <div class="progress">
+
+        <div class="progress-step active" data-step="1">
+            <div class="step-circle"><i class="fa-solid fa-utensils"></i></div>
+            <span>Dine-In Details</span>
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-step" data-step="2">
+            <div class="step-circle"><i class="fa-solid fa-clipboard-check"></i></div>
+            <span>Review Order</span>
+        </div>
+
+    </div>
+
+    <div class="checkout-layout">
+
+        <!-- LEFT -->
+        <section class="main-card">
+
+            <!-- STEP 1 -->
+            <div class="checkout-step active" id="step1">
+
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <div>
+                        <span class="section-number">STEP 01</span>
+                        <h1>Dine-In Details</h1>
+                        <p>We'll serve your order right at your table.</p>
+                    </div>
+                </div>
+
+                <form id="dineForm" data-order-url="{% url 'place_dinein_order' %}">
+
+    {% csrf_token %}
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="fullName">Full Name <span>*</span></label>
+                            <input id="fullName" type="text" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="phone">Phone Number <span>*</span></label>
+                            <input
+                                id="phone"
+                                type="tel"
+                                inputmode="numeric"
+                                placeholder="10-digit mobile number"
+                                pattern="[6-9][0-9]{9}"
+                                maxlength="10"
+                                required
+                            >
+                        </div>
+
+                        <div class="field full">
+                            <label for="tableNo">Table Number <span>*</span></label>
+
+                            <!-- Manual select (shown only if QR did not give a table) -->
+                            <select id="tableNo" required>
+                                <option value="">Select your table</option>
+                            </select>
+
+                            <!-- Locked badge (shown when table comes from QR) -->
+                            <div class="table-badge" id="tableBadge" hidden>
+                                <i class="fa-solid fa-qrcode"></i>
+                                <div>
+                                    <small>Detected from QR code</small>
+                                    <strong id="tableBadgeText">Table 1</strong>
+                                </div>
+                                <button type="button" class="edit-btn" id="changeTable">Change</button>
+                            </div>
+                        </div>
+
+                        <div class="field full">
+                            <label for="note">
+                                Note for Kitchen
+                                <small>(Optional)</small>
+                            </label>
+                            <textarea
+                                id="note"
+                                rows="3"
+                                placeholder="Less sugar, no onion, etc."
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn" type="submit">
+                        Review Order
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <div class="secure-note">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Sit back and relax. We'll bring it to you.</span>
+                </div>
+
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="checkout-step" id="step2">
+
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <div>
+                        <span class="section-number">STEP 02</span>
+                        <h1>Review Order</h1>
+                        <p>Please check your details before confirming.</p>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-heading">
+                        <h3><i class="fa-solid fa-utensils"></i> Dine-In Details</h3>
+                        <button type="button" class="edit-btn" onclick="goToStep(1)">Edit</button>
+                    </div>
+                    <p id="reviewName"></p>
+                    <p id="reviewPhone"></p>
+                    <p id="reviewTable"></p>
+                    <p id="reviewNote"></p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-heading">
+                        <h3><i class="fa-regular fa-credit-card"></i> Payment</h3>
+                    </div>
+                    <p>Pay at the table after your meal</p>
+                </div>
+
+                <div class="review-total">
+                    <span>Total to Pay</span>
+                    <strong id="reviewTotal">₹0</strong>
+                </div>
+
+                <div class="button-row">
+                    <button class="secondary-btn" type="button" onclick="goToStep(1)">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back
+                    </button>
+
+                    <button class="primary-btn" type="button" id="confirmOrder">
+                        Place Order
+                        <i class="fa-solid fa-check"></i>
+                    </button>
+                </div>
+                <p class="demo-note">
+            Your order will be sent to Aroma House for preparation.
+                </p>
+
+            </div>
+
+            <!-- SUCCESS -->
+            <div class="checkout-step" id="successStep">
+                <div class="success-content">
+
+                    <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+
+                    <h1>Order Placed!</h1>
+
+                    <p id="successText">Your order will be served at your table shortly.</p>
+
+                    <div class="review-total">
+                        <span id="successTableLabel">Table</span>
+                        <strong id="successTotal">₹0</strong>
+                    </div>
+
+                    <a href="{% url 'menu' %}" class="primary-btn">
+                        Back to Menu
+                    </a>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RIGHT: ORDER SUMMARY -->
+        <aside class="summary-card">
+
+            <div class="summary-header">
+                <div>
+                    <span class="summary-label">YOUR SELECTION</span>
+                    <h2>Order Summary</h2>
+                </div>
+
+                <a href="{% url 'menu' %}" class="edit-cart">
+                    Edit Cart
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+
+            <div class="dine-chip">
+                <i class="fa-solid fa-utensils"></i>
+                Dine-In • <span id="chipTable">Table —</span>
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="price-breakdown">
+
+                <div class="price-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0.00</span>
+                </div>
+
+                <div class="price-row">
+                    <span>GST (<span id="taxPercent">5</span>%)</span>
+                    <span id="tax">₹0.00</span>
+                </div>
+
+                <div class="price-row total-row">
+                    <strong>Total Amount</strong>
+                    <strong id="grandTotal">₹0.00</strong>
+                </div>
+
+            </div>
+
+            <div class="fresh-note">
+                <i class="fa-solid fa-leaf"></i>
+                <div>
+                    <strong>Made fresh, just for you.</strong>
+                    <p>Your favourites will be prepared with care.</p>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- Empty cart popup -->
+<div class="empty-cart-popup" id="emptyPopup">
+    <div class="empty-popup-icon">☕</div>
+    <h3>Your cart is empty</h3>
+    <p>Taking you back to the menu...</p>
+</div>
+
+</body>
+</html>
