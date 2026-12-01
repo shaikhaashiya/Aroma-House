@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify OTP | Aroma House</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #e3ebd3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(47,70,48,0.13);
+        }
+
+        .left {
+            background: #3f5f32;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .brand {
+            font-family: 'Marcellus', serif;
+            font-size: 36px;
+        }
+
+        .tagline {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #e3ebd3;
+            margin-top: 10px;
+        }
+
+        .welcome {
+            font-family: 'Marcellus', serif;
+            font-size: 27px;
+            margin-top: 55px;
+            line-height: 1.5;
+        }
+
+        .left-text {
+            color: #e3ebd3;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        .right {
+            padding: 55px 50px;
+        }
+
+        h2 {
+            font-family: 'Marcellus', serif;
+            color: #3f5f32;
+            font-size: 31px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .email {
+            color: #3f5f32;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce4d3;
+            background: #fafbf8;
+            border-radius: 7px;
+            outline: none;
+            font-family: inherit;
+            font-size: 16px;
+            letter-spacing: 7px;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #5f8a4b;
+            box-shadow: 0 0 0 3px rgba(95,138,75,0.10);
+        }
+
+        .verify-btn {
+            width: 100%;
+            padding: 13px;
+            background: #5f8a4b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+            transition: 0.3s;
+        }
+
+        .verify-btn:hover {
+            background: #3f5f32;
+        }
+
+        .resend-form {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .resend-btn {
+            background: none;
+            border: none;
+            color: #4f783e;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .message {
+            color: #c0392b;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .home-link {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .home-link a {
+            color: #777;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .password-field {
+            margin-top: 15px;
+        }
+
+        .password-field label {
+            display: block;
+            color: #3f5f32;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .password-field input {
+            letter-spacing: normal;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                min-height: 155px;
+                padding: 25px;
+            }
+
+            .welcome, .left-text {
+                display: none;
+            }
+
+            .brand {
+                font-size: 30px;
+            }
+
+            .right {
+                padding: 35px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <div class="brand">Aroma House</div>
+
+        <div class="tagline">COFFEE & MOMENTS</div>
+
+        <div class="welcome">
+            One More Step,<br>
+            Almost There!
+        </div>
+
+        <p class="left-text">
+            Keep your account safe.<br>
+            Verify your email address.
+        </p>
+
+    </div>
+
+    <div class="right">
+
+        {% if step == 'password' %}
+
+            <h2>New Password</h2>
+
+            <p class="subtitle">
+                OTP verified successfully.<br>
+                Create a new password for your account.
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="password-field">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <p class="message">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="verify-btn">
+                    RESET PASSWORD
+                </button>
+            </form>
+
+        {% else %}
+
+            <h2>Verify OTP</h2>
+
+            <p class="subtitle">
+                We have sent a 6-digit verification code to:<br>
+                <span class="email">{{ email }}</span>
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input
+                    type="text"
+                    name="otp"
+                    placeholder="Enter OTP"
+                    maxlength="6"
+                    minlength="6"
+                    pattern="[0-9]{6}"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    required
+                >
+
+                <button type="submit" class="verify-btn">
+                    VERIFY OTP
+                </button>
+            </form>
+
+            <form method="POST" class="resend-form">
+                {% csrf_token %}
+
+                <button type="submit" name="resend" value="1" class="resend-btn">
+                    RESEND OTP
+                </button>
+            </form>
+
+        {% endif %}
+
+        <div class="home-link">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

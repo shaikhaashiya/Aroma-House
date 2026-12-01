@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login with OTP | Aroma House</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e3ebd3;
+            font-family: 'Montserrat', sans-serif;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            min-height: 480px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(47,70,48,0.13);
+        }
+
+        .left {
+            background: #3f5f32;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .brand {
+            font-family: 'Marcellus', serif;
+            font-size: 36px;
+        }
+
+        .tagline {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #e3ebd3;
+            margin-top: 10px;
+        }
+
+        .welcome {
+            font-family: 'Marcellus', serif;
+            font-size: 27px;
+            margin-top: 55px;
+            line-height: 1.5;
+        }
+
+        .left-text {
+            color: #e3ebd3;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        .right {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 {
+            font-family: 'Marcellus', serif;
+            color: #3f5f32;
+            font-size: 31px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #3f5f32;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce4d3;
+            background: #fafbf8;
+            border-radius: 7px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        input:focus {
+            border-color: #5f8a4b;
+            box-shadow: 0 0 0 3px rgba(95,138,75,0.10);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #5f8a4b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #3f5f32;
+        }
+
+        .message {
+            color: #c0392b;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .bottom-text {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+
+        .bottom-text a,
+        .home-link a {
+            color: #4f783e;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .home-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .home-link a {
+            color: #777;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                min-height: 155px;
+                padding: 25px;
+            }
+
+            .welcome, .left-text {
+                display: none;
+            }
+
+            .brand {
+                font-size: 30px;
+            }
+
+            .right {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <div class="brand">Aroma House</div>
+        <div class="tagline">COFFEE & MOMENTS</div>
+
+        <div class="welcome">
+            Your Coffee,<br>
+            Your Moments.
+        </div>
+
+        <p class="left-text">
+            Login securely with your<br>
+            registered email address.
+        </p>
+    </div>
+
+    <div class="right">
+
+        <h2>Login with OTP</h2>
+
+        <p class="subtitle">
+            Enter your registered email address.<br>
+            We will send you a 6-digit verification code.
+        </p>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your registered email"
+                autocomplete="email"
+                required
+            >
+
+            <button type="submit" class="login-btn">
+                SEND OTP
+            </button>
+        </form>
+
+        <p class="bottom-text">
+            Prefer password login?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+
+        <div class="home-link">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

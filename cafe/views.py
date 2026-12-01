@@ -1,29 +1,30 @@
+
 from django.shortcuts import render, redirect
 from django.http import JsonResponse
-from django.views.decorators.http import require_POST
-from django.db import transaction
-from decimal import Decimal, InvalidOperation
-import json
-import re
-from .models import ContactMessage, Order, OrderItem, MenuItem
-
-import json
-
-from django.views.decorators.http import require_http_methods
-from .models import MenuItemVariant
-
-from datetime import date
-
-from django.http import JsonResponse
-from django.views.decorators.http import require_POST
-from django.db import IntegrityError, transaction
+from django.views.decorators.http import require_POST, require_http_methods
+from django.db import transaction, IntegrityError
 from django.utils import timezone
 
-from .models import Reservation
+from decimal import Decimal, InvalidOperation
+from datetime import date
+import json
+import re
 
+from .models import (
+    ContactMessage,
+    Order,
+    OrderItem,
+    MenuItem,
+    MenuItemVariant,
+    Reservation
+)
+
+
+# =========================
+# HOME PAGE
+# =========================
 
 def home(request):
-
     available_products = MenuItem.objects.filter(
         is_available=True
     ).order_by('-is_featured', 'id')
@@ -43,12 +44,15 @@ def home(request):
     return render(request, 'cafe/index.html', {
         'coffee_products': coffee_products,
         'snack_products': snack_products,
-        'icecream_products': icecream_products,
+        'icecream_products': icecream_products
     })
 
 
-def menu(request):
+# =========================
+# MENU PAGE
+# =========================
 
+def menu(request):
     products = MenuItem.objects.filter(
         is_available=True
     ).prefetch_related('variants')
@@ -56,7 +60,6 @@ def menu(request):
     variant_data = {}
 
     for product in products:
-
         variant_data[str(product.id)] = [
             {
                 'id': variant.id,
@@ -71,9 +74,18 @@ def menu(request):
         'variant_data': variant_data
     })
 
+
+# =========================
+# ABOUT PAGE
+# =========================
+
 def about(request):
     return render(request, 'cafe/about.html')
 
+
+# =========================
+# CONTACT PAGE
+# =========================
 
 def contact(request):
     print("REQUEST METHOD:", request.method)
@@ -92,11 +104,13 @@ def contact(request):
 
         if name and email and message:
             ContactMessage.objects.create(
+                user=request.user if request.user.is_authenticated else None,
                 name=name,
                 email=email,
                 subject=subject,
                 message=message
             )
+
             print("DATA SAVED SUCCESSFULLY!")
             return redirect('contact')
 
@@ -105,10 +119,17 @@ def contact(request):
     return render(request, 'cafe/contact.html')
 
 
+# =========================
+# CHECKOUT PAGE
+# =========================
 
 def checkout(request):
     return render(request, 'cafe/checkout.html')
 
+
+# =========================
+# PLACE CHECKOUT ORDER
+# =========================
 
 @require_POST
 def place_checkout_order(request):
@@ -169,7 +190,11 @@ def place_checkout_order(request):
                     'message': 'Invalid item name.'
                 }, status=400)
 
-            if not isinstance(quantity, int) or isinstance(quantity, bool) or not 1 <= quantity <= 100:
+            if (
+                not isinstance(quantity, int)
+                or isinstance(quantity, bool)
+                or not 1 <= quantity <= 100
+            ):
                 return JsonResponse({
                     'success': False,
                     'message': 'Invalid item quantity.'
@@ -212,6 +237,7 @@ def place_checkout_order(request):
         with transaction.atomic():
 
             order = Order.objects.create(
+                user=request.user if request.user.is_authenticated else None,
                 name=name,
                 phone=phone,
                 service_type='Checkout',
@@ -228,7 +254,6 @@ def place_checkout_order(request):
             )
 
             for item in validated_items:
-
                 OrderItem.objects.create(
                     order=order,
                     item_name=item['name'],
@@ -260,10 +285,17 @@ def place_checkout_order(request):
         }, status=500)
 
 
+# =========================
+# DINE-IN PAGE
+# =========================
 
 def dinein(request):
     return render(request, 'cafe/dinein.html')
 
+
+# =========================
+# PLACE DINE-IN ORDER
+# =========================
 
 @require_POST
 def place_dinein_order(request):
@@ -305,7 +337,6 @@ def place_dinein_order(request):
 
             item_name = str(item.get('name', '')).strip()
             category = str(item.get('category', '')).strip()
-
             quantity = item.get('quantity')
 
             if not isinstance(quantity, int) or isinstance(quantity, bool):
@@ -362,6 +393,7 @@ def place_dinein_order(request):
         with transaction.atomic():
 
             order = Order.objects.create(
+                user=request.user if request.user.is_authenticated else None,
                 name=name,
                 phone=phone,
                 service_type='Dine-in',
@@ -375,7 +407,6 @@ def place_dinein_order(request):
             )
 
             for item in validated_items:
-
                 OrderItem.objects.create(
                     order=order,
                     item_name=item['name'],
@@ -399,15 +430,26 @@ def place_dinein_order(request):
             'message': 'Invalid order data.'
         }, status=400)
 
-    except Exception:
+    except Exception as error:
+        print("Dine-in Order Error:", error)
+
         return JsonResponse({
             'success': False,
             'message': 'Something went wrong while placing your order.'
         }, status=500)
 
 
+# =========================
+# RESERVATION PAGE
+# =========================
+
 def reservation(request):
     return render(request, 'cafe/reservation.html')
+
+
+# =========================
+# PLACE RESERVATION
+# =========================
 
 @require_POST
 def place_reservation(request):
@@ -475,6 +517,7 @@ def place_reservation(request):
         with transaction.atomic():
 
             reservation = Reservation.objects.create(
+                user=request.user if request.user.is_authenticated else None,
                 booking_reference=reference,
                 name=name,
                 phone=phone,
@@ -493,21 +536,18 @@ def place_reservation(request):
         }, status=201)
 
     except IntegrityError:
-
         return JsonResponse({
             'success': False,
             'message': 'This booking reference already exists.'
         }, status=400)
 
     except (ValueError, TypeError, json.JSONDecodeError):
-
         return JsonResponse({
             'success': False,
             'message': 'Invalid reservation data.'
         }, status=400)
 
     except Exception as error:
-
         print("Reservation Error:", error)
 
         return JsonResponse({
@@ -516,6 +556,9 @@ def place_reservation(request):
         }, status=500)
 
 
+# =========================
+# CART SESSION
+# =========================
 
 @require_http_methods(["GET", "POST"])
 def cart_session(request):
@@ -571,9 +614,8 @@ def cart_session(request):
                     "category": product.category,
                     "price": str(price),
                     "quantity": quantity,
-                    "image": f"/static/{product.image.lstrip('/')}" if product.image else "",
+                    "image": f"/static/{product.image.lstrip('/')}" if product.image else ""
                 })
-
 
                 valid_cart.append({
                     "productId": product.id,
@@ -581,9 +623,13 @@ def cart_session(request):
                     "quantity": quantity
                 })
 
-            except (MenuItem.DoesNotExist,
-                    MenuItemVariant.DoesNotExist,
-                    ValueError, TypeError, KeyError):
+            except (
+                MenuItem.DoesNotExist,
+                MenuItemVariant.DoesNotExist,
+                ValueError,
+                TypeError,
+                KeyError
+            ):
                 continue
 
         request.session[cart_key] = valid_cart
@@ -644,11 +690,14 @@ def cart_session(request):
             "message": "Cart saved successfully."
         })
 
-    except (ValueError, TypeError, KeyError,
-            MenuItem.DoesNotExist,
-            MenuItemVariant.DoesNotExist,
-            json.JSONDecodeError):
-
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        MenuItem.DoesNotExist,
+        MenuItemVariant.DoesNotExist,
+        json.JSONDecodeError
+    ):
         return JsonResponse({
             "success": False,
             "message": "Invalid cart items."

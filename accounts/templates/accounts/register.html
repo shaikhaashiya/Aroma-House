@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | Aroma House</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #e3ebd3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .signup-container {
+            width: 100%;
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(47,70,48,0.13);
+        }
+
+        .signup-left {
+            background: #3f5f32;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .brand {
+            font-family: 'Marcellus', serif;
+            font-size: 36px;
+        }
+
+        .tagline {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #e3ebd3;
+            margin-top: 10px;
+        }
+
+        .welcome {
+            font-family: 'Marcellus', serif;
+            font-size: 27px;
+            margin-top: 55px;
+            line-height: 1.5;
+        }
+
+        .left-text {
+            color: #e3ebd3;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        .signup-right {
+            padding: 38px 50px;
+        }
+
+        h2 {
+            font-family: 'Marcellus', serif;
+            color: #3f5f32;
+            font-size: 31px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 23px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            color: #3f5f32;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce4d3;
+            background: #fafbf8;
+            border-radius: 7px;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        input:focus {
+            border-color: #5f8a4b;
+            box-shadow: 0 0 0 3px rgba(95,138,75,0.10);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 60px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #5f8a4b;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .error {
+            display: block;
+            color: #c0392b;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .messages {
+            margin-bottom: 15px;
+        }
+
+        .message {
+            color: #c0392b;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 13px;
+            background: #5f8a4b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .signup-btn:hover {
+            background: #3f5f32;
+        }
+
+        .bottom-text {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        .bottom-text a {
+            color: #4f783e;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .home-link {
+            text-align: center;
+            margin-top: 17px;
+        }
+
+        .home-link a {
+            color: #777;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        @media(max-width: 700px) {
+            .signup-container {
+                grid-template-columns: 1fr;
+            }
+
+            .signup-left {
+                min-height: 155px;
+                padding: 25px;
+            }
+
+            .welcome, .left-text {
+                display: none;
+            }
+
+            .brand {
+                font-size: 30px;
+            }
+
+            .signup-right {
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signup-container">
+
+    <div class="signup-left">
+
+        <div class="brand">Aroma House</div>
+
+        <div class="tagline">COFFEE & MOMENTS</div>
+
+        <div class="welcome">
+            A Little Coffee,<br>
+            A Lot of Happiness.
+        </div>
+
+        <p class="left-text">
+            Create your account and become<br>
+            a part of our coffee family.
+        </p>
+
+    </div>
+
+    <div class="signup-right">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Join Aroma House and enjoy every moment.
+        </p>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {% if field.name == 'password1' or field.name == 'password2' %}
+
+                        <div class="password-wrap">
+                            {{ field }}
+
+                            <button type="button" class="toggle"
+                                onclick="togglePassword('{{ field.id_for_label }}', this)">
+                                Show
+                            </button>
+                        </div>
+
+                    {% else %}
+                        {{ field }}
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <span class="error">{{ error }}</span>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            {% for error in form.non_field_errors %}
+                <p class="error">{{ error }}</p>
+            {% endfor %}
+
+            <button type="submit" class="signup-btn">
+                CONTINUE WITH EMAIL OTP
+            </button>
+
+        </form>
+
+        <p class="bottom-text">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+        <div class="home-link">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function togglePassword(id, button) {
+        const field = document.getElementById(id);
+
+        if (field.type === 'password') {
+            field.type = 'text';
+            button.innerText = 'Hide';
+        } else {
+            field.type = 'password';
+            button.innerText = 'Show';
+        }
+    }
+</script>
+
+</body>
+</html>

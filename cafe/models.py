@@ -1,4 +1,4 @@
-
+from django.conf import settings
 from django.db import models
 
 
@@ -12,7 +12,13 @@ class ContactMessage(models.Model):
         ('Partnership', 'Partnership'),
         ('Other', 'Other'),
     ]
-
+    user = models.ForeignKey(
+    settings.AUTH_USER_MODEL,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name='contact_messages'
+)
     name = models.CharField(max_length=100)
     email = models.EmailField()
 
@@ -31,7 +37,13 @@ class ContactMessage(models.Model):
 
 # Order Model (Dine-in + Delivery)
 class Order(models.Model):
-
+    user = models.ForeignKey(
+    settings.AUTH_USER_MODEL,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name='orders'
+)
     SERVICE_CHOICES = [
         ('Dine-in', 'Dine-in'),
         ('Checkout', 'Checkout'),
@@ -147,7 +159,13 @@ class Reservation(models.Model):
         ('Cancelled', 'Cancelled'),
         ('Completed', 'Completed'),
     ]
-
+    user = models.ForeignKey(
+    settings.AUTH_USER_MODEL,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name='reservations'
+)
     booking_reference = models.CharField(
         max_length=20,
         unique=True

@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Aroma House</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e3ebd3;
+            font-family: 'Montserrat', sans-serif;
+            padding: 25px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(47, 70, 48, 0.13);
+        }
+
+        .login-left {
+            background: #3f5f32;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 45px;
+            text-align: center;
+        }
+
+        .brand {
+            font-family: 'Marcellus', serif;
+            font-size: 39px;
+            margin-bottom: 12px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: #e3ebd3;
+        }
+
+        .welcome {
+            font-family: 'Marcellus', serif;
+            font-size: 25px;
+            margin-top: 55px;
+            line-height: 1.5;
+        }
+
+        .left-text {
+            font-size: 13px;
+            line-height: 1.8;
+            margin-top: 15px;
+            color: #e3ebd3;
+        }
+
+        .login-right {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 {
+            font-family: 'Marcellus', serif;
+            color: #3f5f32;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #3f5f32;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce4d3;
+            border-radius: 7px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fafbf8;
+        }
+
+        input:focus {
+            border-color: #5f8a4b;
+            box-shadow: 0 0 0 3px rgba(95,138,75,0.10);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 60px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #5f8a4b;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .forgot {
+            text-align: right;
+            margin-top: -7px;
+            margin-bottom: 15px;
+        }
+
+        .forgot a {
+            color: #4f783e;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #5f8a4b;
+            border: none;
+            color: white;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .login-btn:hover {
+            background: #3f5f32;
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 11px;
+            margin-top: 6px;
+            display: block;
+        }
+
+        .message {
+            color: #c0392b;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            color: #999;
+            font-size: 11px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e5e9df;
+        }
+
+        .otp-btn {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #5f8a4b;
+            color: #3f5f32;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .otp-btn:hover {
+            background: #f2f6ec;
+        }
+
+        .bottom-text {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            margin-top: 22px;
+        }
+
+        .bottom-text a {
+            color: #4f783e;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .home-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .home-link a {
+            color: #777;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 700px) {
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .login-left {
+                padding: 30px 20px;
+                min-height: 180px;
+            }
+
+            .welcome, .left-text {
+                display: none;
+            }
+
+            .brand {
+                font-size: 32px;
+            }
+
+            .login-right {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-left">
+        <div class="brand">Aroma House</div>
+        <div class="tagline">COFFEE & MOMENTS</div>
+
+        <div class="welcome">
+            Every Cup Has<br>
+            A Story.
+        </div>
+
+        <p class="left-text">
+            Welcome to Aroma House.<br>
+            Enjoy your favourite coffee and delicious moments.
+        </p>
+    </div>
+
+    <div class="login-right">
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to continue your experience.
+        </p>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle"
+                        onclick="togglePassword('password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div class="forgot">
+                <a href="{% url 'forgot_password' %}">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                LOGIN WITH PASSWORD
+            </button>
+
+        </form>
+        <p class="bottom-text">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </p>
+
+        <div class="home-link">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+
+    </div>
+
+</div>
+<script>
+    function togglePassword(id, button) {
+        const field = document.getElementById(id);
+
+        if (field.type === 'password') {
+            field.type = 'text';
+            button.innerText = 'Hide';
+        } else {
+            field.type = 'password';
+            button.innerText = 'Show';
+        }
+    }
+</script>
+
+</body>
+</html>
