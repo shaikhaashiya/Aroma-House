@@ -1,4 +1,3 @@
-
 /* =====================================================
    AROMA HOUSE - DINE-IN JAVASCRIPT
    Django Session Cart Version
