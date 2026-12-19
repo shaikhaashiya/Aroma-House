@@ -89,7 +89,6 @@ async function restoreCartFromSession() {
 const cartReady = restoreCartFromSession().catch(error => {
     console.error("Home cart restore error:", error);
 });
-
 /* =========================================
    ELEMENTS
 ========================================= */
@@ -105,7 +104,7 @@ const totalAmount = document.getElementById("totalAmount");
 
 const placeOrder = document.getElementById("placeOrder");
 const payError = document.getElementById("payError");
-
+const authRequiredMessage = document.getElementById("authRequiredMessage");
 const payOptions = document.querySelectorAll(".pay-option");
 
 
@@ -493,20 +492,23 @@ payOptions.forEach(option => {
     });
 
 });
-
-
-/* =========================================
-   CONTINUE TO NEXT PAGE
-========================================= */
-
-
-/* =========================================
-   CONTINUE TO NEXT PAGE
-========================================= */
-
+// continue to next page
 if (placeOrder) {
+    placeOrder.addEventListener("click", async function(event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
 
-    placeOrder.addEventListener("click", async function() {
+        // GUEST USER CHECK
+        if (document.body.dataset.authenticated !== "true") {
+            if (authRequiredMessage) {
+                authRequiredMessage.hidden = false;
+            }
+            return;
+        }
+
+        if (authRequiredMessage) {
+            authRequiredMessage.hidden = true;
+        }
 
         try {
             await cartReady;
@@ -516,52 +518,16 @@ if (placeOrder) {
                 return;
             }
 
-            if (selectedOrder === "") {
-                if (payError) {
-                    payError.hidden = false;
-                }
+            if (!selectedOrder) {
+                if (payError) payError.hidden = false;
                 return;
             }
 
-            // Make sure latest cart is saved in Django Session
             await saveCartToSession();
 
-            // Calculate final amounts
-            const subtotal = cart.reduce((sum, item) => {
-                return sum + (item.price * item.quantity);
-            }, 0);
-
-            const tax = subtotal * 0.05;
-            const total = subtotal + tax;
-
-            // Save order details
-            const orderDetails = {
-                items: cart.map(item => ({
-                    name: item.name,
-                    price: item.price,
-                    quantity: item.quantity
-                })),
-
-                subtotal: subtotal,
-                tax: tax,
-                total: total,
-                orderType: selectedOrder,
-                orderDate: new Date().toISOString()
-            };
-
-            sessionStorage.setItem(
-                "aromaOrder",
-                JSON.stringify(orderDetails)
-            );
-
-            console.log("HOME CART SAVED TO DJANGO SESSION:", cart);
-
-            // Redirect
             if (selectedOrder === "Dine-in") {
                 window.location.href = "/dinein/";
-            }
-
-            else if (selectedOrder === "Checkout") {
+            } else if (selectedOrder === "Checkout") {
                 window.location.href = "/checkout/";
             }
 
@@ -569,14 +535,8 @@ if (placeOrder) {
             console.error("Order save error:", error);
             alert("Unable to save your order. Please try again.");
         }
-
     });
-
 }
-
-
-
-
 /* =========================================
    WAVE SCROLL EFFECT
 ========================================= */

@@ -149,8 +149,7 @@
     </style>
 </head>
 
-<body class="home-page">
-
+<body class="home-page" data-authenticated="{{ request.user.is_authenticated|yesno:'true,false' }}">
     <!-- HERO SECTION -->
     <section class="hero">
 <div class="topbar">
@@ -710,6 +709,13 @@
                     </p>
 
                 </div>
+                <p id="authRequiredMessage" hidden
+                style="color: red; text-align: center; margin: 12px 0;">
+                Please create or login your account.
+                <a href="{% url 'register' %}">Create Account</a>
+                or
+                <a href="{% url 'login' %}">Login</a>
+                </p>
 
                 <button class="continue-btn" id="placeOrder" type="button">
                     Continue
@@ -721,8 +727,34 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="{% static 'cafe/js/chatboat.js' %}"></script>
-    <script src="{% static 'cafe/js/script.js' %}"></script>
+    
+<script>
+    // Page URLs
+    window.AROMA_URLS = {
+        dinein: "{% url 'dinein' %}",
+        checkout: "{% url 'checkout' %}",
+        cartSession: "{% url 'cart_session' %}"
+    };
 
+    // Login authentication
+    window.AROMA_AUTH = {
+        isAuthenticated:
+            document.body.getAttribute("data-authenticated") === "true"
+    };
+
+    // Product variants
+    const variantElement = document.getElementById("aroma-variants");
+
+    window.AROMA_VARIANTS = variantElement
+        ? JSON.parse(variantElement.textContent)
+        : {};
+</script>
+
+<!-- Main menu JavaScript -->
+<!-- <script src="{% static 'cafe/js/menu.js' %}"></script> -->
+
+<!-- Other JavaScript -->
+<script src="{% static 'cafe/js/chatboat.js' %}"></script>
+<script src="{% static 'cafe/js/script.js' %}?v=3"></script>
 </body>
 </html>

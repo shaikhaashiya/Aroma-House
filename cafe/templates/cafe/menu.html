@@ -93,8 +93,7 @@
 }
 </style>
 </head>
-<body>
-
+<body data-authenticated="{{ request.user.is_authenticated|yesno:'true,false' }}">
 <div class="dashboard">
 
     <!-- LEFT SIDEBAR -->
@@ -468,7 +467,7 @@
 
                 <!-- Checkout -->
                 <button class="pay-option" type="button"
-                    data-pay="Check out" role="radio" aria-checked="false">
+                    data-pay="Checkout" role="radio" aria-checked="false">
 
                     <span class="po-dot"></span>
 
@@ -483,6 +482,24 @@
                 <p class="pay-error" id="payError" hidden>
                     Please select Dine-in or Checkout to continue.
                 </p>
+                </div>
+                <p id="authRequiredMessage" hidden
+                style="color: #d93025; font-size: 13px; margin-top: 12px; line-height: 1.6;">
+
+                Please create or login your account.
+
+                <a href="{% url 'register' %}"
+                style="color: #3f5f32; font-weight: 700;">
+                Create Account
+                </a>
+
+    or
+
+                <a href="{% url 'login' %}"
+                style="color: #3f5f32; font-weight: 700;">
+                Login
+                </a>
+            </p>
 
             </div>
 
@@ -522,14 +539,19 @@
 
 <script>
     window.AROMA_URLS = {
-        dinein: "{% url 'dinein' %}",
-        checkout: "{% url 'checkout' %}",
-        cartSession: "{% url 'cart_session' %}"
-    };
+    dinein: "{% url 'dinein' %}",
+    checkout: "{% url 'checkout' %}",
+    cartSession: "{% url 'cart_session' %}"
+};
 
-    const variantElement = document.getElementById("aroma-variants");
+window.AROMA_AUTH = {
+    isAuthenticated: document.body.dataset.authenticated === "true"
 
-    window.AROMA_VARIANTS = JSON.parse(variantElement.textContent);
+};
+
+const variantElement = document.getElementById("aroma-variants");
+
+window.AROMA_VARIANTS = JSON.parse(variantElement.textContent);
 </script>
 <script src="{% static 'cafe/js/menu.js' %}"></script>
 

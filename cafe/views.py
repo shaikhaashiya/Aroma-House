@@ -3,6 +3,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_POST, require_http_methods
 from django.db import transaction, IntegrityError
 from django.utils import timezone
+from django.contrib.auth.decorators import login_required
 
 from decimal import Decimal, InvalidOperation
 from datetime import date
@@ -69,9 +70,10 @@ def menu(request):
         ]
 
     return render(request, 'cafe/menu.html', {
-        'products': products,
-        'variant_data': variant_data
-    })
+    'products': products,
+    'variant_data': variant_data,
+    'is_authenticated': request.user.is_authenticated
+})
 
 
 # =========================
@@ -129,9 +131,15 @@ def checkout(request):
 # =========================
 # PLACE CHECKOUT ORDER
 # =========================
-
+@login_required
 @require_POST
 def place_checkout_order(request):
+
+    if not request.user.is_authenticated:
+        return JsonResponse({
+            'success': False,
+            'message': 'Please create or login your account.'
+        }, status=401)
 
     try:
         data = json.loads(request.body)
@@ -295,12 +303,19 @@ def dinein(request):
 # =========================
 # PLACE DINE-IN ORDER
 # =========================
-
+@login_required
 @require_POST
 def place_dinein_order(request):
 
+    if not request.user.is_authenticated:
+        return JsonResponse({
+            'success': False,
+            'message': 'Please create or login your account.'
+        }, status=401)
+
     try:
         data = json.loads(request.body)
+        
 
         name = data.get('name', '').strip()
         phone = data.get('phone', '').strip()

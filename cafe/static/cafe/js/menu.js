@@ -141,7 +141,9 @@ function initMenuPage() {
 
     const sheetForm = $("#sheetForm");
     const payOptions = $("#payOptions");
-    const payError = $("#payError");
+    const authRequiredMessage = $("#authRequiredMessage");
+    console.log("Login Status:", window.AROMA_AUTH?.isAuthenticated);
+    console.log("Auth Message Element:", authRequiredMessage);
 
     const orderSuccess = $("#orderSuccess");
     const orderSuccessDone = $("#osDone");
@@ -1217,6 +1219,9 @@ function getCartSubtotal() {
         if (payError) {
             payError.hidden = true;
         }
+        if (authRequiredMessage) {
+            authRequiredMessage.hidden = true;
+        }
 
 
         $$(".pay-option", payOptions || document).forEach(option => {
@@ -1267,6 +1272,7 @@ function getCartSubtotal() {
     cartBar?.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
+            event.stopImmediatePropagation();
 
             openSheet();
         }
@@ -1280,6 +1286,7 @@ function getCartSubtotal() {
         button.addEventListener("click", event => {
 
             event.preventDefault();
+            event.stopImmediatePropagation();
 
             openSheet();
         });
@@ -1359,44 +1366,47 @@ function getCartSubtotal() {
        CONTINUE -> DINE IN / CHECKOUT
     ===================================================== */
 
-    placeOrderButton?.addEventListener("click", () => {
+placeOrderButton?.addEventListener("click", async (event) => {
 
-        if (cart.size === 0) {
-            showToast("Your cart is empty");
+    event.preventDefault();
+    event.stopImmediatePropagation();
 
-            return;
+    // Guest user block
+    if (window.AROMA_AUTH?.isAuthenticated !== true) {
+
+        if (authRequiredMessage) {
+            authRequiredMessage.hidden = false;
         }
 
+        console.log("Guest user blocked from ordering");
+        return;
+    }
 
-        if (!selectedType) {
-            if (payError) {
-                payError.hidden = false;
-            }
+    if (cart.size === 0) {
+        showToast("Your cart is empty");
+        return;
+    }
 
-            return;
-        }
+    if (!selectedType) {
+        if (payError) payError.hidden = false;
+        return;
+    }
 
+    await saveCart();
 
-        saveCart();
+    writeStorage("orderType", selectedType);
 
-        writeStorage("orderType", selectedType);
+    if (selectedType === "Dine-in") {
+        const table = readStorage("tableNo", null);
 
+        window.location.href = table
+            ? PAGE_URLS.dinein + "?table=" + encodeURIComponent(table)
+            : PAGE_URLS.dinein;
+    } else {
+        window.location.href = PAGE_URLS.checkout;
+    }
 
-        if (selectedType === "Dine-in") {
-
-            const table = readStorage("tableNo", null);
-
-            window.location.href = table
-                ? PAGE_URLS.dinein + "?table=" +
-                    encodeURIComponent(table)
-                : PAGE_URLS.dinein;
-
-        } else {
-
-            window.location.href = PAGE_URLS.checkout;
-        }
-    });
-
+});
 
     orderSuccessDone?.addEventListener(
         "click",
