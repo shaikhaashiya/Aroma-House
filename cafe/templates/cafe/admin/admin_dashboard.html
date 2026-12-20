@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma House | Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'cafe/css/admin.css' %}">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <h2>Aroma House</h2>
+        <p class="subtitle">ADMIN PANEL</p>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#orders">Orders</a>
+            <a href="#menu">Menu Management</a>
+            <a href="#reservations">Reservations</a>
+            <a href="#customers">Customers</a>
+            <a href="#reports">Reports</a>
+        </nav>
+
+        <a href="{% url 'logout' %}" class="logout">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Aroma House Management</p>
+            </div>
+            <div class="topbar-right">
+                <div class="range-toggle" id="rangeToggle">
+                    <button type="button" data-range="7" class="active">7 Days</button>
+                    <button type="button" data-range="30">30 Days</button>
+                </div>
+                <div class="admin-user">{{ request.user.username }}</div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="dashboard">
+            <h2>Overview</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card highlight">
+                    <p>Total Revenue</p>
+                    <h2>₹{{ total_revenue }}</h2>
+                    <span class="stat-note" id="revRangeNote">Last 7 days: ₹0</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Orders</p>
+                    <h2>{{ total_orders }}</h2>
+                    <span class="stat-note">Today: {{ today_orders }}</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Avg. Order Value</p>
+                    <h2>₹{{ avg_order_value }}</h2>
+                    <span class="stat-note">Per order</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending Orders</p>
+                    <h2>{{ pending_orders }}</h2>
+                    <span class="stat-note warn">Needs attention</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Reservations</p>
+                    <h2>{{ total_reservations }}</h2>
+                    <span class="stat-note" id="resRangeNote">Last 7 days: 0</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Customers</p>
+                    <h2>{{ total_customers }}</h2>
+                    <span class="stat-note">Registered users</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Menu Products</p>
+                    <h2>{{ total_products }}</h2>
+                    <span class="stat-note">Active items</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics">
+            <h2>Analytics</h2>
+
+            <div class="chart-grid">
+                <div class="chart-card wide">
+                    <div class="chart-head">
+                        <h3>Revenue Trend</h3>
+                        <span class="chart-sub" id="revSub"></span>
+                    </div>
+                    <div class="chart-body" id="chartRevenue"></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-head"><h3>Order Status</h3></div>
+                    <div class="chart-body" id="chartStatus"></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-head"><h3>Orders per Day</h3></div>
+                    <div class="chart-body" id="chartOrders"></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-head"><h3>Service Type</h3></div>
+                    <div class="chart-body" id="chartService"></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-head"><h3>Reservations per Day</h3></div>
+                    <div class="chart-body" id="chartReservations"></div>
+                </div>
+
+                <div class="chart-card wide">
+                    <div class="chart-head"><h3>Top Selling Items</h3></div>
+                    <div class="chart-body" id="chartTopItems"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDERS -->
+        <section id="orders">
+            <div class="section-head">
+                <h2>Recent Orders</h2>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Service</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td>{{ order.name }}</td>
+                            <td>{{ order.phone }}</td>
+                            <td>{{ order.service_type }}</td>
+                            <td>₹{{ order.total }}</td>
+                            <td><span class="badge {{ order.status|lower }}">{{ order.status }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="empty-row">No orders found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MENU -->
+        <section id="menu">
+            <h2>Menu Management</h2>
+            <p>Manage your cafe products from here.</p>
+            <a href="/admin/cafe/menuitem/">Manage Menu Products</a>
+        </section>
+
+        <!-- RESERVATIONS -->
+        <section id="reservations">
+            <div class="section-head">
+                <h2>Recent Reservations</h2>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="reservationsTable">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Guests</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reservation in recent_reservations %}
+                        <tr>
+                            <td>{{ reservation.booking_reference }}</td>
+                            <td>{{ reservation.name }}</td>
+                            <td>{{ reservation.reservation_date }}</td>
+                            <td>{{ reservation.reservation_time }}</td>
+                            <td>{{ reservation.guests }}</td>
+                            <td><span class="badge {{ reservation.status|lower }}">{{ reservation.status }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="empty-row">No reservations found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section id="customers">
+            <h2>Customer Management</h2>
+            <p>Customer information will be available here.</p>
+            <a href="/admin/auth/user/">Manage Customers</a>
+        </section>
+
+       <!-- REPORTS -->
+<section id="reports">
+    <h2>Reports</h2>
+
+    <div class="chart-card">
+        <div class="chart-head">
+            <h3>Revenue vs Orders</h3>
+            <span class="chart-sub" id="reportSub"></span>
+        </div>
+
+        <div class="combo-legend">
+            <span><i class="lg-bar"></i>Revenue (₹)</span>
+            <span><i class="lg-line"></i>Orders</span>
+        </div>
+
+        <div class="chart-body" id="chartReport"></div>
+    </div>
+</section>
+</main>
+{{ chart_data|json_script:"chart-data" }}
+<script src="{% static 'cafe/js/admin.js' %}"></script>
+</body>
+</html>

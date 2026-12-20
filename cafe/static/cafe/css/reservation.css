@@ -755,124 +755,117 @@ body {
 }
 
 /* =========================================
-   TABLET RESPONSIVE
+   TABLET RESPONSIVE (900px aur kam)
+   Single column: form upar, summary neeche
 ========================================= */
 
 @media (max-width: 900px) {
 
     .dinein {
-        padding: 25px 12px;
+        padding: 25px 16px 40px;
     }
 
     .dinein-layout {
-        grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.8fr);
-        gap: 15px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
     }
 
     .main-card,
     .summary-card {
-        padding: 18px;
-    }
-
-    .section-header h1 {
-        font-size: 23px;
-    }
-
-    .summary-header h2 {
-        font-size: 19px;
-    }
-
-    .summary-image {
-        height: 130px;
-    }
-
-}
-
-
-/* =========================================
-   MOBILE RESPONSIVE
-   TWO COLUMN LAYOUT
-========================================= */
-
-@media (max-width: 650px) {
-
-    .dinein {
-        padding: 20px 8px;
-    }
-
-    .dinein-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
-        gap: 8px;
-        align-items: start;
-    }
-
-    .main-card,
-    .summary-card {
-        min-width: 0;
-        padding: 12px 9px;
-        border-radius: 9px;
+        padding: 24px;
     }
 
     .summary-card {
         position: static;
     }
 
-    /* Progress */
+    .section-header h1 {
+        font-size: 25px;
+    }
+
+    .summary-image {
+        height: 200px;
+    }
+
+    .summary-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+
+/* =========================================
+   PHONE RESPONSIVE (650px aur kam)
+========================================= */
+
+@media (max-width: 650px) {
+
+    .dinein {
+        padding: 18px 12px 36px;
+    }
+
+    .main-card,
+    .summary-card {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    /* ---------- Progress ---------- */
 
     .progress {
-        margin-bottom: 20px;
+        margin-bottom: 22px;
     }
 
     .progress-step {
-        min-width: 65px;
-        font-size: 8px;
+        min-width: 70px;
         gap: 6px;
+        font-size: 10px;
     }
 
     .step-circle {
-        width: 32px;
-        height: 32px;
-        font-size: 12px;
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
     }
 
     .progress-line {
-        margin: 0 2px 20px;
+        margin: 0 4px 22px;
     }
 
-    /* Section Header */
+    /* ---------- Section header ---------- */
 
     .section-header {
-        gap: 7px;
-        margin-bottom: 18px;
-        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 22px;
+        align-items: center;
     }
 
     .section-icon {
-        width: 30px;
-        height: 30px;
-        font-size: 12px;
-        border-radius: 7px;
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
+        border-radius: 10px;
     }
 
     .section-number {
-        font-size: 7px;
+        font-size: 9px;
     }
 
     .section-header h1 {
-        font-size: 15px;
-        line-height: 1.4;
+        font-size: 22px;
+        line-height: 1.25;
     }
 
     .section-header p {
-        font-size: 8px;
+        font-size: 12px;
     }
 
-    /* Form */
+    /* ---------- Form ---------- */
 
     .form-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
     }
 
     .field.full {
@@ -880,283 +873,264 @@ body {
     }
 
     .field {
-        gap: 5px;
+        gap: 7px;
     }
 
     .field label,
     .preference-label {
-        font-size: 10px;
+        font-size: 13px;
     }
 
+    /* 16px => iPhone par input focus par zoom nahi hota */
     .field input,
     .field select,
     .preference-group select {
-        height: 36px;
-        padding: 0 7px;
-        font-size: 9px;
+        height: 48px;
+        padding: 0 13px;
+        font-size: 16px;
     }
 
-    /* Buttons */
+    .preference-group textarea {
+        min-height: 100px;
+        padding: 13px;
+        font-size: 16px;
+    }
+
+    /* ---------- Buttons ---------- */
 
     .primary-btn,
     .secondary-btn {
-        min-height: 37px;
-        font-size: 8px;
-        padding: 5px;
-        gap: 5px;
+        min-height: 49px;
+        padding: 0 12px;
+        font-size: 13px;
+        gap: 8px;
     }
 
     .primary-btn i,
     .secondary-btn i {
-        font-size: 9px;
+        font-size: 13px;
     }
 
     .button-row {
-        gap: 5px;
+        gap: 10px;
     }
-
-    /* Secure Note */
 
     .secure-note {
-        font-size: 8px;
-        gap: 5px;
-        margin-top: 15px;
+        margin-top: 18px;
+        font-size: 11px;
+        gap: 8px;
+        line-height: 1.5;
     }
 
-    /* Seating */
+    /* ---------- Seating (row layout, padhne layak) ---------- */
 
     .seating-options {
-        grid-template-columns: 1fr;
-        gap: 7px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
     }
 
     .seating-option {
-        min-height: 85px;
-        padding: 9px 4px;
-        gap: 5px;
+        flex-direction: row;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        min-height: 0;
+        padding: 14px;
+        gap: 4px 14px;
+        text-align: left;
     }
 
     .seating-option > i {
-        font-size: 17px;
+        width: 28px;
+        font-size: 20px;
+        text-align: center;
     }
 
     .seating-option strong {
-        font-size: 10px;
+        font-size: 14px;
     }
 
     .seating-option small {
-        font-size: 8px;
-    }
-
-    .preference-group {
-        margin-bottom: 16px;
-    }
-
-    .preference-group textarea {
-        min-height: 75px;
-        font-size: 9px;
-        padding: 8px;
-    }
-
-    /* Review */
-
-    .review-card {
-        padding: 10px;
-    }
-
-    .review-heading h3 {
-        font-size: 10px;
-    }
-
-    .review-card p {
-        font-size: 9px;
-    }
-
-    .edit-btn {
-        font-size: 9px;
-    }
-
-    .review-total {
-        padding: 10px;
-    }
-
-    .review-total span {
-        font-size: 9px;
-    }
-
-    .review-total strong {
+        flex-basis: 100%;
+        padding-left: 42px;
+        margin-top: -2px;
         font-size: 11px;
     }
 
-    /* Summary */
-
-    .summary-header {
-        gap: 5px;
-        margin-bottom: 12px;
+    .preference-group {
+        margin-bottom: 20px;
     }
 
-    .summary-label {
-        font-size: 7px;
-        letter-spacing: 0.5px;
+    /* ---------- Review ---------- */
+
+    .review-card {
+        padding: 14px;
     }
 
-    .summary-header h2 {
+    .review-heading h3 {
+        font-size: 14px;
+    }
+
+    .review-card p {
         font-size: 13px;
-        line-height: 1.4;
     }
 
-    .summary-icon {
-        width: 27px;
-        height: 27px;
+    .edit-btn {
         font-size: 12px;
     }
 
+    .review-total {
+        padding: 14px;
+    }
+
+    .review-total span {
+        font-size: 12px;
+    }
+
+    .review-total strong {
+        font-size: 15px;
+    }
+
+    .demo-note {
+        font-size: 11px;
+    }
+
+    /* ---------- Success ---------- */
+
+    .success-content {
+        padding: 22px 0;
+    }
+
+    .success-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 25px;
+    }
+
+    .success-content h1 {
+        font-size: 24px;
+    }
+
+    .success-content > p {
+        font-size: 13px;
+    }
+
+    .success-details {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    /* ---------- Summary (form ke neeche) ---------- */
+
+    .summary-header {
+        margin-bottom: 16px;
+    }
+
+    .summary-label {
+        font-size: 10px;
+    }
+
+    .summary-header h2 {
+        font-size: 20px;
+    }
+
+    .summary-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+    }
+
     .summary-image {
-        height: 85px;
-        margin-bottom: 13px;
+        height: 170px;
+        margin-bottom: 18px;
     }
 
     .summary-details {
-        gap: 13px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
     }
 
     .summary-item {
-        gap: 6px;
-        align-items: flex-start;
+        gap: 12px;
     }
 
     .summary-item > i {
-        width: 24px;
-        height: 24px;
-        font-size: 10px;
-    }
-
-    .summary-item div {
-        gap: 4px;
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
     }
 
     .summary-item small {
-        font-size: 7px;
+        font-size: 11px;
     }
 
     .summary-item strong {
-        font-size: 8px;
+        font-size: 13px;
     }
 
     .gift-note {
-        gap: 6px;
-        padding: 9px 6px;
-        margin-top: 15px;
+        gap: 12px;
+        padding: 14px;
+        margin-top: 20px;
     }
 
     .gift-icon {
-        width: 25px;
-        height: 25px;
-        font-size: 10px;
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
     }
 
     .gift-note strong,
     .summary-footer strong {
-        font-size: 9px;
+        font-size: 13px;
     }
 
     .gift-note p,
     .summary-footer p {
-        font-size: 7px;
+        font-size: 11px;
     }
 
     .summary-footer {
-        gap: 6px;
-        padding-top: 12px;
-        margin-top: 13px;
+        gap: 12px;
+        padding-top: 16px;
+        margin-top: 18px;
     }
 
     .summary-footer > i {
-        font-size: 12px;
+        font-size: 16px;
     }
-
-    /* Success */
-
-    .success-content {
-        padding: 20px 2px;
-    }
-
-    .success-content h1 {
-        font-size: 17px;
-    }
-
-    .success-content > p {
-        font-size: 9px;
-    }
-
-    .success-icon {
-        width: 48px;
-        height: 48px;
-        font-size: 19px;
-    }
-
-    .success-details {
-        padding: 9px;
-        font-size: 8px;
-    }
-
 }
 
 
 /* =========================================
-   VERY SMALL MOBILE
+   BAHUT CHHOTE PHONES (360px aur kam)
 ========================================= */
 
 @media (max-width: 360px) {
 
-    .dinein-layout {
-        gap: 5px;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    .dinein {
+        padding: 14px 8px 30px;
     }
 
     .main-card,
     .summary-card {
-        padding: 9px 6px;
+        padding: 16px 12px;
+    }
+
+    .progress-step {
+        min-width: 62px;
+        font-size: 9px;
     }
 
     .section-header h1 {
-        font-size: 13px;
-    }
-
-    .summary-header h2 {
-        font-size: 11px;
-    }
-
-    .summary-image {
-        height: 70px;
-    }
-
-}
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media (max-width: 360px) {
-
-    .progress-step {
-        min-width: 75px;
-        font-size: 8px;
-    }
-
-    .seating-option > i {
         font-size: 19px;
     }
 
-    .main-card {
-        padding: 18px 12px;
+    .summary-header h2 {
+        font-size: 18px;
     }
 
-    .summary-card {
-        padding: 18px 12px;
+    .primary-btn,
+    .secondary-btn {
+        font-size: 12px;
     }
-
-    .section-header h1 {
-        font-size: 21px;
-    }
-
 }

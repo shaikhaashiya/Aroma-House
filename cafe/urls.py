@@ -14,5 +14,6 @@ urlpatterns = [
     path('place-dinein-order/',views.place_dinein_order,name='place_dinein_order'),
     path('reservation/', views.reservation, name='reservation'),   
     path('place-reservation/',views.place_reservation,name='place_reservation'),
+    path('cafe-admin/', views.admin_dashboard, name='admin_dashboard'),
 ]
 

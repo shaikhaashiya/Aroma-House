@@ -4,6 +4,10 @@ from django.views.decorators.http import require_POST, require_http_methods
 from django.db import transaction, IntegrityError
 from django.utils import timezone
 from django.contrib.auth.decorators import login_required
+from django.contrib.admin.views.decorators import staff_member_required
+from datetime import date, timedelta
+from django.db.models import Sum, Count, Avg
+from django.db.models.functions import TruncDate
 
 from decimal import Decimal, InvalidOperation
 from datetime import date
@@ -716,3 +720,87 @@ def cart_session(request):
             "success": False,
             "message": "Invalid cart items."
         }, status=400)
+
+# =====================================
+# AROMA HOUSE CUSTOM ADMIN DASHBOARD
+# =====================================
+
+@staff_member_required(login_url='/accounts/login/')
+def admin_dashboard(request):
+
+    today = timezone.localdate()
+    start = today - timedelta(days=29)          # last 30 days
+    days = [start + timedelta(days=i) for i in range(30)]
+    labels = [d.strftime("%d %b") for d in days]
+
+    # Cancelled orders ko revenue/analytics se bahar rakhte hain
+    valid_orders = Order.objects.exclude(status__iexact='Cancelled')
+
+    def daily(qs, aggregate):
+        rows = (
+            qs.filter(created_at__date__gte=start)
+              .annotate(day=TruncDate('created_at'))
+              .values('day')
+              .annotate(v=aggregate)
+        )
+        data = {r['day']: float(r['v'] or 0) for r in rows}
+        return [data.get(d, 0) for d in days]
+
+    revenue_daily = daily(valid_orders, Sum('total'))
+    orders_daily = daily(valid_orders, Count('id'))
+    reservations_daily = daily(Reservation.objects, Count('id'))
+
+    status_rows = Order.objects.values('status').annotate(c=Count('id')).order_by('-c')
+    service_rows = valid_orders.values('service_type').annotate(c=Count('id')).order_by('-c')
+
+    top_items = (
+        OrderItem.objects
+        .exclude(order__status__iexact='Cancelled')
+        .values('item_name')
+        .annotate(q=Sum('quantity'))
+        .order_by('-q')[:5]
+    )
+
+    chart_data = {
+        'labels': labels,
+        'revenue': revenue_daily,
+        'orders': orders_daily,
+        'reservations': reservations_daily,
+        'status': {
+            'labels': [r['status'] for r in status_rows],
+            'values': [r['c'] for r in status_rows],
+        },
+        'service': {
+            'labels': [r['service_type'] for r in service_rows],
+            'values': [r['c'] for r in service_rows],
+        },
+        'top_items': [
+            {'name': r['item_name'], 'qty': r['q']} for r in top_items
+        ],
+    }
+
+    totals = valid_orders.aggregate(revenue=Sum('total'), avg=Avg('total'))
+
+    context = {
+        'total_orders': Order.objects.count(),
+        'total_reservations': Reservation.objects.count(),
+        'total_customers': (
+            Order.objects.exclude(user=None).values('user').distinct().count()
+        ),
+        'total_products': MenuItem.objects.count(),
+        'total_revenue': (totals['revenue'] or 0),
+        'avg_order_value': round(totals['avg'] or 0, 2),
+        'pending_orders': Order.objects.filter(
+            status__in=['Placed', 'Pending']
+        ).count(),
+        'today_orders': Order.objects.filter(created_at__date=today).count(),
+        'recent_orders': Order.objects.order_by('-created_at')[:5],
+        'recent_reservations': Reservation.objects.order_by('-created_at')[:5],
+        'chart_data': chart_data,
+    }
+
+    return render(
+        request,
+        'cafe/admin/admin_dashboard.html',
+        context
+    )

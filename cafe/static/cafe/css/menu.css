@@ -239,8 +239,8 @@ body.sheet-open {
   padding: 27px 30px 28px;
   background-color: var(--cream);
   background-image:
-  linear-gradient(rgba(243, 246, 236, 0.8), rgba(243, 246, 236, 0.8)),
-  url("../images/aroma_cafe.jpg");
+  linear-gradient(rgba(243, 246, 236, 0.8), rgba(243, 246, 236, 0.8));
+  /* url("../images/aroma_cafe.jpg");  */
 
   background-size: cover;
   background-position: center;
