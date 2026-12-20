@@ -1,0 +1,2694 @@
+/* =========================================
+   AROMA HOUSE — COMPLETE STYLESHEET
+   Light Green + Sage Cream Theme
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   0. THEME COLORS (edit only these to retheme)
+========================================= */
+
+:root {
+    --text-dark:      #243322;   /* headings, main text */
+    --text-body:      #4f6149;   /* paragraphs */
+    --text-soft:      #6f8066;   /* small / muted text */
+
+    --green:          #5f8a4b;   /* buttons, prices, accents */
+    --green-deep:     #3f5f32;   /* hover states */
+    --green-light:    #b7ceA0;   /* light accent lines */
+    --sage:           #8fa982;   /* sage accent */
+
+    --cream:          #f4f7ea;   /* light sage cream */
+    --cream-card:     #f8faf0;   /* cards */
+    --cream-soft:     #eef3e1;   /* image backgrounds */
+    --sage-bg:        #e3ebd3;   /* main section background */
+    --sage-banner:    #c8d9b4;   /* banner panel */
+
+    --line:           #d3dfc0;   /* borders */
+    --line-strong:    #b9cca4;
+
+    --hero-text:      #f4f7ea;
+    --hero-accent:    #c5dba8;
+
+    --footer-bg:      #2f4630;
+    --footer-text:    #e6eed6;
+    --footer-accent:  #bfd6a2;
+
+    --shadow-rgb:     36, 62, 34;
+}
+
+/* =========================================
+   1. RESET & GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #ffffff;
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   2. HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    background:
+        linear-gradient(
+            rgba(22, 38, 24, 0.55),
+            rgba(22, 38, 24, 0.78)
+        ),
+    url('../images/cafe2.png') center / cover no-repeat;
+    overflow: hidden;
+}
+
+/* LOGO */
+
+.logo {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    z-index: 20;
+    color: var(--hero-text);
+    font-family: 'Marcellus', serif;
+    font-size: 23px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* SEARCH BAR */
+
+.top-search {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px 20px 0;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 280px;
+    height: 38px;
+    overflow: hidden;
+    border: 1px solid rgba(244, 247, 234, 0.65);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+}
+
+.search-box input::placeholder {
+    color: #dce8c9;
+}
+
+.search-box button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: var(--hero-text);
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 22px;
+    padding: 0 15px;
+}
+
+.navbar nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.navbar nav a {
+    position: relative;
+    color: var(--hero-text);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background: var(--hero-accent);
+    transition: width 0.3s ease;
+}
+
+.navbar nav a:hover {
+    color: var(--hero-accent);
+}
+
+.navbar nav a:hover::after {
+    width: 100%;
+}
+
+/* HERO TITLE AND IMAGE */
+
+.hero-content {
+    position: absolute;
+    top: 53%;
+    left: 8%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    width: max-content;
+    max-width: 90%;
+    transform: translateY(-50%);
+}
+
+.hero-content h1 {
+    margin: 0;
+    color: var(--hero-text);
+    font-family: 'Marcellus', serif;
+    font-size: 76px;
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.hero-content img {
+    display: block;
+    width: 160px;
+    height: 180px;
+    margin-left: -25px;
+    object-fit: contain;
+}
+
+/* HERO GREETING */
+
+.hero-greeting {
+    position: absolute;
+    top: 53%;
+    left: 70%;
+    z-index: 6;
+    width: 90%;
+    max-width: 600px;
+    color: var(--hero-text);
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.greeting-tag {
+    margin-bottom: 15px;
+    color: var(--hero-accent);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.hero-greeting h2 {
+    margin-bottom: 12px;
+    font-family: 'Marcellus', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.greeting-text {
+    margin-bottom: 24px;
+    color: #dde9cb;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* WHITE WAVE */
+
+.wave {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    z-index: 5;
+    width: 100%;
+    height: 105px;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.wave svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* WELCOME SECTION
+   (white rakha hai taaki hero ki white wave se seamless match ho) */
+
+.welcome {
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+    padding: 55px 20px 60px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.welcome h2 {
+    color: var(--text-dark);
+    font-family: 'Marcellus', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   3. CIRCLE IMAGE SLIDER
+========================================= */
+
+.circle {
+    position: relative;
+    width: 390px;
+    height: 390px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--sage-banner);
+}
+
+.slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 190px;
+    height: 235px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: slideShow 10s infinite;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.slide:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.slide:nth-child(2) {
+    animation-delay: 3s;
+}
+
+.slide:nth-child(3) {
+    animation-delay: 6s;
+}
+
+@keyframes slideShow {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateX(100px);
+    }
+
+    10%, 28% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateX(0);
+    }
+
+    36%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateX(-100px);
+    }
+}
+
+/* =========================================
+   4. COFFEE, SNACKS & ICE CREAM
+========================================= */
+
+.coffee-products {
+    position: relative;
+    width: 100%;
+    padding: 55px 5% 45px;
+    overflow: hidden;
+    background: var(--sage-bg);
+    color: var(--text-dark);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* SECTION HEADING */
+
+.products-heading {
+    max-width: 620px;
+    margin: 0 auto 45px;
+    padding: 15px 12px 0;
+    text-align: center;
+}
+
+.products-heading h2 {
+    margin-bottom: 12px;
+    color: var(--text-dark);
+    font-family: 'Marcellus', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+.products-heading h2 span {
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--sage);
+    color: var(--green);
+}
+
+.products-heading p {
+    max-width: 480px;
+    margin: 0 auto;
+    color: var(--text-body);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* PRODUCT GRID */
+
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* PRODUCT CARD */
+
+.coffee-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(79, 110, 62, 0.15);
+    border-radius: 18px;
+    background: var(--cream-card);
+    box-shadow: 0 5px 20px rgba(var(--shadow-rgb), 0.07);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.coffee-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(95, 138, 75, 0.4);
+    box-shadow: 0 14px 30px rgba(var(--shadow-rgb), 0.14);
+}
+
+/* PRODUCT IMAGE */
+
+.product-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 215px;
+    padding: 12px;
+    overflow: hidden;
+    background: var(--cream-soft);
+}
+
+.product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.coffee-card:hover .product-image img {
+    transform: scale(1.04);
+}
+
+/* PRODUCT DETAILS */
+
+.product-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 18px 15px 20px;
+}
+
+.product-info h3 {
+    margin: 0 0 12px;
+    color: var(--text-dark);
+    font-family: 'Marcellus', serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.product-info > p {
+    flex: 1;
+    min-height: 63px;
+    margin: 0 0 18px;
+    color: var(--text-body);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* PRICE AND ORDER BUTTON */
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+}
+
+.product-price {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.order-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--green);
+    border-radius: 30px;
+    background: var(--green);
+    color: #f8fbef;
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.3s ease;
+}
+
+.order-btn:hover {
+    border-color: var(--green-deep);
+    background: var(--green-deep);
+    color: #ffffff;
+}
+
+/* EXPLORE MENU LINK */
+
+.full-menu-link {
+    display: table;
+    margin: 32px auto 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--green);
+    color: var(--green-deep);
+    font-size: 11px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.full-menu-link:hover {
+    color: var(--sage);
+}
+
+/* =========================================
+   5. COFFEE PROMO BANNER
+========================================= */
+
+.coffee-banner {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 190px;
+    margin: 0;
+    padding: 40px 8%;
+    overflow: hidden;
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.coffee-banner::before {
+    content: '';
+    position: absolute;
+    inset: 25px 5%;
+    z-index: -1;
+    border-radius: 12px;
+    background: var(--sage-banner);
+}
+
+.banner-beans {
+    position: absolute;
+    top: 50%;
+    left: 2%;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 190px;
+    height: 253px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.banner-beans img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 20px;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 150px);
+    max-width: 520px;
+    margin-left: 150px;
+    padding: 20px;
+    text-align: center;
+}
+
+.banner-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--green-deep);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.banner-content h2 {
+    margin-bottom: 12px;
+    font-family: 'Marcellus', serif;
+    font-size: clamp(24px, 3vw, 35px);
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+.banner-content p {
+    max-width: 410px;
+    margin: 0 auto 20px;
+    color: #34492f;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.banner-btn {
+    display: inline-block;
+    padding: 12px 23px;
+    border: 1px solid var(--green-deep);
+    border-radius: 30px;
+    color: var(--green-deep);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.banner-btn:hover {
+    background: var(--green-deep);
+    color: #f8fbef;
+}
+
+/* =========================================
+   6. ABOUT US SECTION
+========================================= */
+
+.about-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+    padding: 75px 8%;
+    overflow: hidden;
+    background: var(--sage-bg);
+    color: var(--text-dark);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* IMAGE GALLERY
+   Supports both existing image class names */
+
+.about-gallery,
+.about-images {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+    height: 450px;
+    margin: 0 auto;
+}
+
+/* Main cafe photo */
+
+.about-photo,
+.about-photo-main,
+.about-image-main {
+    display: block;
+}
+
+.about-photo-main {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 78%;
+    height: 365px;
+    overflow: hidden;
+    border: 6px solid var(--cream-card);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(var(--shadow-rgb), 0.14);
+}
+
+.about-photo-main img,
+.about-image-main {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Secondary photo */
+
+.about-photo-food {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    height: 220px;
+    overflow: hidden;
+    border: 6px solid var(--sage-bg);
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(var(--shadow-rgb), 0.16);
+}
+
+.about-photo-food img,
+.about-image-small {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Alternative simple image layout */
+
+.about-images {
+    padding: 0 35px 35px 0;
+}
+
+.about-image-main {
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(var(--shadow-rgb), 0.12);
+}
+
+.about-image-small {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 48%;
+    height: 175px;
+    border: 6px solid var(--sage-bg);
+    border-radius: 8px;
+    box-shadow: 0 8px 22px rgba(var(--shadow-rgb), 0.14);
+}
+
+/* Image hover */
+
+.about-photo img,
+.about-photo-main img,
+.about-photo-food img,
+.about-image-main,
+.about-image-small {
+    transition: transform 0.45s ease;
+}
+
+.about-gallery:hover .about-photo-main img,
+.about-images:hover .about-image-main {
+    transform: scale(1.025);
+}
+
+.about-gallery:hover .about-photo-food img,
+.about-images:hover .about-image-small {
+    transform: scale(1.035);
+}
+
+/* Photo caption */
+
+.photo-caption {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    z-index: 2;
+    padding: 10px 14px;
+    border-radius: 5px;
+    background: rgba(35, 56, 33, 0.8);
+    color: #f4f7ea;
+    font-size: 10px;
+    line-height: 1.6;
+    backdrop-filter: blur(6px);
+}
+
+/* Year badge */
+
+.about-year {
+    position: absolute;
+    top: 25px;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 95px;
+    height: 95px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--cream-card);
+    color: var(--green);
+    box-shadow: 0 6px 20px rgba(var(--shadow-rgb), 0.14);
+}
+
+.year-number {
+    font-family: 'Marcellus', serif;
+    font-size: 24px;
+}
+
+.year-text {
+    margin-top: 4px;
+    font-size: 8px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* ABOUT TEXT */
+
+.about-content {
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+}
+
+.about-label {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.about-content h2 {
+    margin: 0 0 20px;
+    color: var(--text-dark);
+    font-family: 'Marcellus', serif;
+    font-size: clamp(30px, 3.2vw, 43px);
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+.about-content h2 span {
+    color: var(--green);
+}
+
+.about-intro {
+    margin-bottom: 16px;
+    color: #3d5037;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.9;
+}
+
+.about-description {
+    margin-bottom: 15px;
+    color: var(--text-body);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* ABOUT HIGHLIGHTS */
+
+.about-highlights {
+    display: grid;
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.about-highlight {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+}
+
+.highlight-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--green);
+    font-size: 14px;
+}
+
+.about-highlight h3 {
+    margin-bottom: 5px;
+    color: #2f4429;
+    font-family: 'Marcellus', serif;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.about-highlight p {
+    color: var(--text-soft);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* Number highlights, if used */
+
+.about-number {
+    color: var(--green);
+    font-family: 'Marcellus', serif;
+    font-size: 19px;
+}
+
+.about-caption {
+    color: var(--text-soft);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* ABOUT BUTTON */
+
+.about-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    min-height: 44px;
+    margin-top: 5px;
+    padding: 0 23px;
+    border: 1px solid var(--green);
+    border-radius: 30px;
+    background: var(--green);
+    color: #f8fbef;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.about-button span {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.about-button:hover {
+    border-color: var(--green-deep);
+    background: var(--green-deep);
+}
+
+.about-button:hover span {
+    transform: translate(3px, -2px);
+}
+
+/* =========================================
+   7. WEBSITE FOOTER
+========================================= */
+
+.site-footer {
+    padding: 40px 5% 20px;
+    border-radius: 0 0 22px 22px;
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1fr;
+    gap: 35px;
+    max-width: 1100px;
+    margin: 0 auto 25px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo {
+    margin-bottom: 18px;
+    color: var(--footer-text);
+    font-family: 'Marcellus', serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
+
+.footer-logo span {
+    color: var(--footer-accent);
+}
+
+.footer-coffee-image {
+    width: 168px;
+    height: 160px;
+    object-fit: cover;
+    mix-blend-mode: screen;
+}
+
+.footer-links,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    margin-bottom: 5px;
+    font-family: 'Marcellus', serif;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.footer-links a,
+.footer-contact a,
+.footer-contact p {
+    color: #d3e0bf;
+    font-size: 10px;
+    line-height: 1.8;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: var(--footer-accent);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(230, 238, 214, 0.2);
+}
+
+.footer-bottom p {
+    color: #c3d4ac;
+    font-size: 9px;
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer-socials a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--footer-text);
+    color: var(--footer-bg);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: lowercase;
+    transition: background 0.3s ease;
+}
+
+.footer-socials a:hover {
+    background: var(--footer-accent);
+}
+
+/* =========================================
+   8. APP PROMOTION SECTION
+========================================= */
+
+.app-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 45px;
+    width: 100%;
+    min-height: 420px;
+    padding: 60px 8%;
+    overflow: hidden;
+    background: var(--sage-bg);
+    color: var(--text-dark);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.app-content {
+    max-width: 520px;
+}
+
+.app-label {
+    display: block;
+    margin-bottom: 16px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.app-content h2 {
+    margin-bottom: 18px;
+    font-family: 'Marcellus', serif;
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+.app-content > p {
+    max-width: 460px;
+    margin-bottom: 20px;
+    color: var(--text-body);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.app-download-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    background: var(--green);
+    color: #f8fbef;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.app-download-btn:hover {
+    background: var(--green-deep);
+}
+
+.app-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 24px;
+}
+
+.app-features span {
+    color: #48603f;
+    font-size: 11px;
+}
+
+/* APP IMAGE LAYOUT */
+
+.app-visual {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+.phone {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 5px solid var(--cream-card);
+    border-radius: 12px;
+    background: var(--cream-card);
+    box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.16);
+    text-align: center;
+}
+
+.phone img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 7px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Hide decorative phone UI */
+
+.phone-camera,
+.phone-small-label,
+.phone h3,
+.phone p,
+.phone-price,
+.phone-action,
+.app-orbit {
+    display: none;
+}
+
+/* =========================================
+   9. SCROLL REVEAL
+========================================= */
+
+.products-heading,
+.coffee-card,
+.coffee-banner {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.products-heading.show,
+.coffee-card.show,
+.coffee-banner.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   10. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    /* Products */
+
+    .products-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .product-image {
+        height: 240px;
+    }
+
+    .product-info h3 {
+        font-size: 17px;
+    }
+
+    /* About */
+
+    .about-section {
+        gap: 30px;
+        padding: 60px 5%;
+    }
+
+    .about-gallery,
+    .about-images {
+        height: 390px;
+    }
+
+    .about-photo-main {
+        height: 315px;
+    }
+
+    .about-photo-food {
+        height: 185px;
+    }
+
+    .about-year {
+        width: 82px;
+        height: 82px;
+    }
+
+    .year-number {
+        font-size: 21px;
+    }
+
+    .about-content h2 {
+        font-size: 34px;
+    }
+
+    /* App */
+
+    .app-section {
+        gap: 30px;
+        padding: 50px 5%;
+    }
+
+    .phone {
+        height: 270px;
+    }
+}
+
+/* =========================================
+   11. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* Hero */
+
+    .hero {
+        height: 400px;
+    }
+
+    .logo {
+        top: 18px;
+        left: 18px;
+        font-size: 19px;
+    }
+
+    .search-box {
+        width: 230px;
+    }
+
+    .navbar {
+        margin-top: 24px;
+    }
+
+    .navbar nav {
+        gap: 22px;
+    }
+
+    .navbar nav a {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-content {
+        top: 49%;
+    }
+
+    .hero-content h1 {
+        font-size: 60px;
+    }
+
+    .hero-greeting {
+        width: 90%;
+    }
+
+    .hero-greeting h2 {
+        font-size: 27px;
+    }
+
+    .greeting-text {
+        font-size: 11px;
+    }
+
+    .wave {
+        height: 85px;
+    }
+
+    /* Products */
+
+    .coffee-products {
+        padding: 45px 5% 40px;
+    }
+
+    .product-image {
+        height: 220px;
+    }
+
+    /* About */
+
+    .about-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+        padding: 48px 6%;
+    }
+
+    .about-gallery,
+    .about-images {
+        width: 100%;
+        max-width: 500px;
+        height: 410px;
+        margin: 0 auto;
+    }
+
+    .about-photo-main {
+        width: 78%;
+        height: 330px;
+    }
+
+    .about-photo-food {
+        width: 53%;
+        height: 190px;
+    }
+
+    .about-content {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .about-content h2 {
+        font-size: 35px;
+    }
+
+    /* Footer */
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    /* App section */
+
+    .app-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+        padding: 45px 6%;
+    }
+
+    .app-content {
+        max-width: 600px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .app-content > p {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .app-features {
+        justify-content: center;
+    }
+
+    .app-visual {
+        max-width: 520px;
+        gap: 14px;
+    }
+
+    .phone {
+        height: 280px;
+    }
+}
+
+/* =========================================
+   11b. BANNER — SMALL PHONES (600px)
+========================================= */
+
+@media (max-width: 600px) {
+
+    .coffee-banner {
+        min-height: 260px;
+        padding: 25px 15px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .banner-beans {
+        position: absolute;
+        width: 200px;
+        height: 225px;
+        left: -75px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.65;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .banner-beans img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        display: block;
+    }
+
+    .banner-content {
+        position: relative;
+        z-index: 2;
+        width: calc(100% - 65px);
+        margin-left: 65px;
+    }
+}
+
+/* =========================================
+   12. SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    /* Hero */
+
+    .hero {
+        height: 370px;
+    }
+
+    .logo {
+        top: 12px;
+        left: 12px;
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .top-search {
+        padding-top: 52px;
+    }
+
+    .search-box {
+        width: 210px;
+        height: 34px;
+    }
+
+    .search-box input {
+        font-size: 10px;
+    }
+
+    .navbar {
+        margin-top: 20px;
+        padding: 0 10px;
+    }
+
+    .navbar nav {
+        gap: 15px;
+        row-gap: 15px;
+    }
+
+    .navbar nav a {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .hero-content {
+        top: 48%;
+        left: 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 49px;
+        letter-spacing: 3px;
+    }
+
+    .hero-content img {
+        width: 110px;
+        height: 140px;
+        margin-left: -15px;
+    }
+
+    .hero-greeting {
+        top: 72%;
+        left: 50%;
+        width: 90%;
+    }
+
+    .hero-greeting h2 {
+        font-size: 23px;
+    }
+
+    .greeting-tag {
+        font-size: 8px;
+    }
+
+    .greeting-text {
+        margin-bottom: 10px;
+        font-size: 10px;
+    }
+
+    .wave {
+        height: 65px;
+    }
+
+    .welcome {
+        min-height: 180px;
+        padding-top: 40px;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+        letter-spacing: 2px;
+    }
+
+    /* Products */
+
+    .coffee-products {
+        padding: 38px 16px 35px;
+    }
+
+    .products-heading {
+        margin-bottom: 30px;
+    }
+
+    .products-heading h2 {
+        font-size: 29px;
+    }
+
+    .products-heading p {
+        font-size: 11px;
+    }
+
+    .products-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .coffee-card {
+        border-radius: 14px;
+    }
+
+    .product-image {
+        height: 139px;
+        padding: 7px;
+    }
+
+    .product-image img {
+        border-radius: 9px;
+    }
+
+    .product-info {
+        padding: 13px 10px;
+    }
+
+    .product-info h3 {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .product-info > p {
+        min-height: 90px;
+        margin-bottom: 14px;
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .product-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 12px;
+    }
+
+    .product-price {
+        font-size: 11px;
+    }
+
+    .order-btn {
+        width: 100%;
+        min-height: 34px;
+        padding: 8px 5px;
+        font-size: 9px;
+    }
+
+    .full-menu-link {
+        margin-top: 30px;
+    }
+
+    /* Coffee banner */
+
+    .coffee-banner {
+        min-height: 210px;
+        padding: 30px 16px;
+    }
+
+    .coffee-banner::before {
+        inset: 15px 10px;
+    }
+
+    .banner-beans {
+        left: 0;
+        width: 90px;
+        height: 120px;
+        opacity: 0.4;
+    }
+
+    .banner-content {
+        width: calc(100% - 50px);
+        margin-left: 50px;
+        padding: 15px 5px;
+    }
+
+    .banner-label {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .banner-content h2 {
+        font-size: 25px;
+    }
+
+    .banner-content p {
+        font-size: 11px;
+    }
+
+    /* About */
+
+    .about-section {
+        gap: 28px;
+        padding: 38px 20px 42px;
+    }
+
+    .about-gallery,
+    .about-images {
+        height: 310px;
+    }
+
+    .about-photo-main {
+        width: 80%;
+        height: 255px;
+        border-width: 4px;
+    }
+
+    .about-photo-food {
+        width: 54%;
+        height: 145px;
+        border-width: 5px;
+    }
+
+    .about-images {
+        padding: 0 22px 25px 0;
+    }
+
+    .about-image-small {
+        width: 48%;
+        height: 125px;
+        border-width: 5px;
+    }
+
+    .photo-caption {
+        bottom: 70px;
+        left: 10px;
+        max-width: 72%;
+        padding: 8px 10px;
+        font-size: 9px;
+    }
+
+    .about-year {
+        top: 15px;
+        width: 68px;
+        height: 68px;
+    }
+
+    .year-number {
+        font-size: 18px;
+    }
+
+    .year-text {
+        font-size: 7px;
+    }
+
+    .about-label {
+        margin-bottom: 12px;
+        font-size: 9px;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+        line-height: 1.4;
+    }
+
+    .about-intro {
+        font-size: 12px;
+    }
+
+    .about-description {
+        font-size: 11px;
+        line-height: 1.9;
+    }
+
+    .about-highlights {
+        gap: 14px;
+        margin: 22px 0;
+    }
+
+    .about-highlight h3 {
+        font-size: 14px;
+    }
+
+    .about-highlight p {
+        font-size: 10px;
+    }
+
+    .about-button {
+        min-height: 42px;
+        padding: 0 19px;
+    }
+
+    /* Footer */
+
+    .site-footer {
+        padding: 32px 22px 18px;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+    }
+
+    .footer-contact {
+        grid-column: 1 / -1;
+    }
+
+    .footer-coffee-image {
+        width: 120px;
+        height: 85px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 16px;
+    }
+
+    /* App */
+
+    .app-section {
+        gap: 25px;
+        padding: 38px 18px;
+    }
+
+    .app-content h2 {
+        font-size: 29px;
+    }
+
+    .app-content > p {
+        font-size: 12px;
+    }
+
+    .app-visual {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .phone {
+        height: 220px;
+        border-width: 3px;
+        border-radius: 9px;
+    }
+
+    .phone img {
+        border-radius: 5px;
+    }
+
+    /* Order sheet on mobile */
+
+    .sheet-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .sheet {
+        width: 100%;
+        max-width: 100%;
+        max-height: 90vh;
+        padding: 23px 18px;
+        border-radius: 22px 22px 0 0;
+    }
+
+    .sheet-head h2 {
+        font-size: 22px;
+    }
+
+    .invoice-item {
+        padding: 10px;
+    }
+
+    .invoice-item-info strong {
+        font-size: 10px;
+    }
+
+    .pay-options h3 {
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   13. VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 350px) {
+
+    .products-container {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 189px;
+    }
+
+    .product-info > p {
+        min-height: auto;
+    }
+
+    .about-section {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .about-gallery,
+    .about-images {
+        height: 275px;
+    }
+
+    .about-photo-main {
+        height: 225px;
+    }
+
+    .about-photo-food {
+        height: 125px;
+    }
+
+    .about-content h2 {
+        font-size: 27px;
+    }
+
+    .app-content h2 {
+        font-size: 26px;
+    }
+
+    .phone {
+        height: 190px;
+    }
+}
+
+/* =========================================
+   14. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .coffee-card,
+    .product-image img,
+    .order-btn,
+    .navbar nav a,
+    .banner-btn,
+    .about-photo img,
+    .about-photo-main img,
+    .about-photo-food img,
+    .about-image-main,
+    .about-image-small,
+    .about-button,
+    .about-button span,
+    .footer-socials a {
+        transition: none;
+    }
+
+    .coffee-card:hover,
+    .coffee-card:hover .product-image img,
+    .about-gallery:hover .about-photo-main img,
+    .about-gallery:hover .about-photo-food img {
+        transform: none;
+    }
+}
+
+/* =========================================
+   15. ORDER SHEET / CART POPUP
+========================================= */
+
+.sheet-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(20, 34, 22, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.sheet-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sheet {
+    width: 100%;
+    max-width: 510px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    background: var(--cream-card);
+    color: var(--text-dark);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+    transform: translateY(25px);
+    transition: .3s;
+}
+
+.sheet-overlay.active .sheet {
+    transform: translateY(0);
+}
+
+.sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--line);
+}
+
+.sheet-head h2 {
+    font-family: 'Marcellus', serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.sheet-head h2 b {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 27px;
+    height: 27px;
+    margin-left: 7px;
+    padding: 0 7px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #f8fbef;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+}
+
+.sheet-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--green-deep);
+    font-size: 24px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.sheet-close:hover {
+    background: var(--green);
+    color: white;
+}
+
+.invoice h3,
+.pay-summary h3,
+.pay-options h3 {
+    margin-bottom: 15px;
+    color: #2f4429;
+    font-family: 'Marcellus', serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.invoice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 220px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.invoice-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--cream);
+}
+
+.invoice-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.invoice-item-info strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #2f4429;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.invoice-item-info small {
+    color: var(--text-soft);
+    font-size: 10px;
+}
+
+.invoice-item-price {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.quantity-control button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 25px;
+    height: 25px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--cream-soft);
+    color: var(--green-deep);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.quantity-control button:hover {
+    background: var(--green);
+    color: white;
+}
+
+.quantity-control span {
+    min-width: 15px;
+    color: #2f4429;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.remove-item {
+    margin-top: 6px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #b0503f;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.empty-cart {
+    padding: 20px;
+    color: var(--text-soft);
+    font-size: 12px;
+    text-align: center;
+}
+
+.pay-summary {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--cream-soft);
+}
+
+.pay-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--text-body);
+    font-size: 11px;
+}
+
+.pay-row strong {
+    color: #2f4429;
+    font-size: 12px;
+}
+
+.pay-row.total {
+    margin: 0;
+    padding-top: 13px;
+    border-top: 1px solid var(--line-strong);
+    color: var(--text-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pay-row.total strong {
+    color: var(--green);
+    font-size: 17px;
+}
+
+.pay-options {
+    margin-top: 23px;
+}
+
+.pay-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--cream);
+    color: #2f4429;
+    text-align: left;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.pay-option:hover,
+.pay-option[aria-checked="true"] {
+    border-color: var(--green);
+    background: #e6efd6;
+}
+
+.po-dot {
+    position: relative;
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid var(--sage);
+    border-radius: 50%;
+}
+
+.pay-option[aria-checked="true"] .po-dot {
+    border-color: var(--green);
+    background: var(--green);
+}
+
+.pay-option[aria-checked="true"] .po-dot::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: #f8fbef;
+}
+
+.po-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.po-text strong {
+    font-size: 12px;
+}
+
+.po-text small {
+    color: var(--text-soft);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.pay-error {
+    margin: 10px 0;
+    color: #b34235;
+    font-size: 11px;
+}
+
+.continue-btn {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 30px;
+    background: var(--green);
+    color: #f8fbef;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.continue-btn:hover {
+    background: var(--green-deep);
+}
+
+.continue-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+.search-highlight {
+    outline: 3px solid #526b48;
+    outline-offset: 5px;
+    border-radius: 10px;
+    transition: outline 0.3s ease;
+}
+
+
+
+/* CENTER EXPLORE LINKS */
+
+.explore-more {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 30px auto 40px;
+    text-align: center;
+}
+
+.explore-more .full-menu-link {
+    display: inline-block;
+    margin: 0;
+    text-align: center;
+}
+
+
+/* =========================================
+   MOBILE HERO — desktop jaisa look (scaled)
+   FILE KE BILKUL END MEIN RAKHNA
+========================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        position: relative;
+        height: clamp(400px, 112vw, 430px);
+        overflow: hidden;
+    }
+
+    .logo {
+        top: 16px;
+        left: 16px;
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+
+    /* SEARCH — desktop jaisa center */
+    .top-search {
+        justify-content: center;
+        padding: 14px 14px 0;
+    }
+
+    .search-box {
+        width: 190px;
+        height: 32px;
+    }
+
+    .search-box input {
+        font-size: 10px;
+    }
+
+    /* NAVBAR — ek line mein, desktop jaisa */
+    .navbar {
+        margin-top: 20px;
+        padding: 0 8px;
+    }
+
+    .navbar nav {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(10px, 3.2vw, 35px);
+        width: auto;
+    }
+
+    .navbar nav a {
+        font-size: clamp(8px, 2.3vw, 10px);
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+
+    /* CIRCLE — desktop jaisa normal flow mein (navbar ke neeche, left) */
+    .circle {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: min(52vw, 390px);
+        height: min(52vw, 390px);
+        z-index: 2;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    .slide {
+        top: 50%;
+        left: 50%;
+        width: 49%;
+        height: 60%;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    /* GREETING — desktop jaisa right side */
+    .hero-greeting {
+        position: absolute;
+        top: 55%;
+        left: 76%;
+        width: 46%;
+        max-width: 600px;
+        padding: 0;
+        z-index: 6;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .greeting-tag {
+        margin-bottom: 8px;
+        font-size: clamp(7px, 2vw, 10px);
+        letter-spacing: 2px;
+    }
+
+    .hero-greeting h2 {
+        margin-bottom: 8px;
+        font-size: clamp(14px, 4.7vw, 32px);
+        line-height: 1.4;
+    }
+
+    .greeting-text {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        font-size: clamp(9px, 2.7vw, 12px);
+        line-height: 1.7;
+    }
+
+    .wave {
+        height: clamp(45px, 13vw, 90px);
+    }
+}
+
+/* CHHOTE PHONES — search logo se na takraye */
+@media (max-width: 520px) {
+
+    .top-search {
+        justify-content: flex-end;
+    }
+
+    .search-box {
+        width: 150px;
+    }
+}
+
+/* BAHUT CHHOTE PHONES (≤350px) */
+@media (max-width: 350px) {
+
+    .navbar nav {
+        gap: 9px;
+    }
+
+    .navbar nav a {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .search-box {
+        width: 130px;
+    }
+
+    .hero-greeting h2 {
+        font-size: 14px;
+    }
+
+    .greeting-text {
+        font-size: 9px;
+    }
+}
+
+
+
+
+
+/* =========================================
+   MOBILE — desktop jaisa look + footer fix
+   (FILE KE BILKUL END MEIN)
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* ---------- HERO ---------- */
+
+    .hero {
+        position: relative;
+        height: calc(92px + 52vw);
+        min-height: 280px;
+        max-height: 500px;
+        overflow: hidden;
+    }
+
+    .logo {
+        top: 14px;
+        left: 14px;
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+
+    .top-search {
+        justify-content: center;
+        padding: 14px 14px 0;
+    }
+
+    .search-box {
+        width: 190px;
+        height: 32px;
+    }
+
+    .search-box input {
+        font-size: 10px;
+    }
+
+    .navbar {
+        margin-top: 20px;
+        padding: 0 6px;
+    }
+
+    .navbar nav {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(10px, 3vw, 35px);
+    }
+
+    .navbar nav a {
+        font-size: clamp(8px, 2.6vw, 10px);
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+
+    /* circle: desktop jaisa left side, navbar ke neeche */
+    .circle {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: min(50vw, 390px);
+        height: min(50vw, 390px);
+        margin-top: 10px;
+        z-index: 2;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    .slide {
+        top: 50%;
+        left: 50%;
+        width: 49%;
+        height: 60%;
+    }
+
+    /* greeting: desktop jaisa right side */
+    .hero-greeting {
+        position: absolute;
+        top: 55%;
+        left: 75%;
+        width: 46%;
+        max-width: 600px;
+        padding: 0;
+        z-index: 6;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .hero-greeting h2 {
+        margin-bottom: 8px;
+        font-size: clamp(14px, 4.7vw, 32px);
+        line-height: 1.4;
+    }
+
+    .greeting-text {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        font-size: clamp(9px, 2.7vw, 12px);
+        line-height: 1.7;
+    }
+
+    .wave {
+        height: clamp(40px, 12vw, 105px);
+    }
+
+    /* ---------- FOOTER ---------- */
+
+    .site-footer {
+        padding: 35px 22px 18px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 18px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+        align-items: flex-start;
+    }
+
+    .footer-links,
+    .footer-contact {
+        grid-column: auto;
+    }
+
+    .footer-coffee-image {
+        width: 140px;
+        height: 134px;
+        object-fit: cover;
+    }
+
+    .footer-bottom {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding-top: 16px;
+    }
+
+    /* ---------- CART ---------- */
+
+    .sheet-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .sheet {
+        width: 100%;
+        max-width: 100%;
+        max-height: 90dvh;
+        padding: 22px 17px;
+        border-radius: 22px 22px 0 0;
+    }
+}
+
+/* chhote phones: search logo se na takraye */
+@media (max-width: 600px) {
+
+    .top-search {
+        justify-content: flex-end;
+    }
+
+    .search-box {
+        width: 150px;
+    }
+}
+
+/* bahut chhote phones */
+@media (max-width: 350px) {
+
+    .navbar nav {
+        gap: 8px;
+    }
+
+    .navbar nav a {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .search-box {
+        width: 130px;
+    }
+
+    .products-container {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 189px;
+    }
+}

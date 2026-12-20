@@ -1,0 +1,109 @@
+/* Extras for Dine-In page. Base design: checkout.css */
+
+.field select {
+    width: 100%;
+    height: 47px;
+    border: 1px solid #e4e3dc;
+    border-radius: 6px;
+    padding: 0 14px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+    font-size: 11px;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.field select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(48, 77, 56, .07);
+}
+
+/* Table number locked from QR */
+.table-badge {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    background: #f7f9f5;
+}
+
+.table-badge[hidden] {
+    display: none;
+}
+
+.table-badge > i {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 16px;
+}
+
+.table-badge div {
+    flex: 1;
+}
+
+.table-badge small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.table-badge strong {
+    font-family: 'Marcellus', serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--green);
+}
+
+/* Dine-in chip in summary */
+.dine-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* Order type chooser (use this in menu / cart page) */
+.order-type {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.order-type label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: border-color .2s, background .2s;
+}
+
+.order-type label.selected {
+    border-color: var(--green);
+    background: #f7f9f5;
+    color: var(--green);
+}
+
+.order-type input {
+    accent-color: var(--green);
+}
