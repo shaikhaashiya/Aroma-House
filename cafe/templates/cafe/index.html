@@ -343,11 +343,13 @@
             <article class="coffee-card" data-product-id="{{ product.id }}"> 
 
                 <div class="product-image">
-                    {% if product.image|slice:":4" == "http" %}
-                        <img src="{{ product.image }}" alt="{{ product.name }}">
-                    {% else %}
-                    <img src="{% static product.image|cut:'/' %}" alt="{{ product.name }}">
-                    {% endif %}
+                {% if product.image|slice:":4" == "http" %}
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+                {% elif product.image|slice:":1" == "/" %}
+                    <img src="{% static product.image|slice:'1:' %}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static product.image %}" alt="{{ product.name }}">
+                {% endif %}
                 </div>
 
                 <div class="product-info">
@@ -391,11 +393,13 @@
             <article class="coffee-card" data-product-id="{{ product.id }}">
 
                 <div class="product-image">
-                    {% if product.image|slice:":4" == "http" %}
-                        <img src="{{ product.image }}" alt="{{ product.name }}">
-                    {% else %}
-                        <img src="{% static product.image|cut:'/' %}" alt="{{ product.name }}">
-                    {% endif %}
+                {% if product.image|slice:":4" == "http" %}
+    <img src="{{ product.image }}" alt="{{ product.name }}">
+{% elif product.image|slice:":1" == "/" %}
+    <img src="{% static product.image|slice:'1:' %}" alt="{{ product.name }}">
+{% else %}
+    <img src="{% static product.image %}" alt="{{ product.name }}">
+{% endif %}
                 </div>
 
                 <div class="product-info">
@@ -440,10 +444,12 @@
 
                 <div class="product-image">
                     {% if product.image|slice:":4" == "http" %}
-                        <img src="{{ product.image }}" alt="{{ product.name }}">
-                    {% else %}
-                    <img src="{% static product.image|cut:'/' %}" alt="{{ product.name }}">
-                    {% endif %}
+    <img src="{{ product.image }}" alt="{{ product.name }}">
+{% elif product.image|slice:":1" == "/" %}
+    <img src="{% static product.image|slice:'1:' %}" alt="{{ product.name }}">
+{% else %}
+    <img src="{% static product.image %}" alt="{{ product.name }}">
+{% endif %}
                 </div>
 
                 <div class="product-info">
