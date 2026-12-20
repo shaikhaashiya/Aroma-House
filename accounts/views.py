@@ -257,6 +257,7 @@ def forgot_password_view(request):
 # VERIFY FORGOT PASSWORD OTP
 # =====================================
 
+
 def verify_forgot_password_otp(request):
 
     user_id = request.session.get('forgot_user_id')
@@ -267,36 +268,84 @@ def verify_forgot_password_otp(request):
 
     try:
         user = User.objects.get(id=user_id)
-
     except User.DoesNotExist:
         request.session.pop('forgot_user_id', None)
         return redirect('forgot_password')
 
+    # STEP 1: PASSWORD RESET
+    if request.session.get('forgot_otp_verified'):
+
+        form = SetPasswordForm(user, request.POST or None)
+
+        if request.method == 'POST':
+
+            if form.is_valid():
+                form.save()
+
+                request.session.pop('forgot_otp', None)
+                request.session.pop('forgot_user_id', None)
+                request.session.pop('forgot_otp_verified', None)
+
+                messages.success(
+                    request,
+                    'Password changed successfully. Please login.'
+                )
+
+                return redirect('login')
+
+            messages.error(
+                request,
+                'Please enter a valid new password.'
+            )
+
+        return render(request, 'accounts/verify_otp.html', {
+            'step': 'password',
+            'form': form,
+            'email': user.email
+        })
+
+    # STEP 2: RESEND OTP
+    if request.method == 'POST' and request.POST.get('resend'):
+
+        success, message = send_otp(
+            request,
+            user.email,
+            'forgot'
+        )
+
+        if success:
+            messages.success(request, message)
+        else:
+            messages.error(request, message)
+
+        return render(request, 'accounts/verify_otp.html', {
+            'email': user.email
+        })
+
+    # STEP 3: VERIFY OTP
     if request.method == 'POST':
 
         otp = request.POST.get('otp', '').strip()
 
-        success, message = verify_otp(request, otp, 'forgot')
+        success, message = verify_otp(
+            request,
+            otp,
+            'forgot'
+        )
 
-        if not success:
-            messages.error(request, message)
-            return render(request, 'accounts/verify_otp.html')
+        if success:
+            request.session['forgot_otp_verified'] = True
 
-        form = SetPasswordForm(user, request.POST)
+            form = SetPasswordForm(user)
 
-        if form.is_valid():
-            form.save()
+            return render(request, 'accounts/verify_otp.html', {
+                'step': 'password',
+                'form': form,
+                'email': user.email
+            })
 
-            request.session.pop('forgot_otp', None)
-            request.session.pop('forgot_user_id', None)
+        messages.error(request, message)
 
-            messages.success(
-                request,
-                'Password changed successfully. Please login.'
-            )
-
-            return redirect('login')
-
-        messages.error(request, 'Please enter a valid new password.')
-
-    return render(request, 'accounts/verify_otp.html')
+    return render(request, 'accounts/verify_otp.html', {
+        'email': user.email
+    })
