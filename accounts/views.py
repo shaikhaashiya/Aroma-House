@@ -8,8 +8,12 @@ from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import SetPasswordForm
-from django.core.mail import send_mail
+
+import json
+import urllib.request
+import urllib.error
 from django.utils import timezone
+
 from django.conf import settings
 from django.contrib import messages
 
@@ -30,6 +34,10 @@ OTP_MAX_ATTEMPTS = 5
 # SEND OTP - BREVO SMTP
 # =====================================
 
+# =====================================
+# SEND OTP - BREVO API
+# =====================================
+
 def send_otp(request, email, purpose):
 
     session_key = f'{purpose}_otp'
@@ -47,20 +55,51 @@ def send_otp(request, email, purpose):
     otp = str(secrets.randbelow(900000) + 100000)
 
     try:
-        send_mail(
-            subject='Aroma House - Your OTP',
-            message=(
+        api_key = settings.BREVO_API_KEY
+
+        if not api_key:
+            raise ValueError('BREVO_API_KEY is not configured.')
+
+        payload = {
+            'sender': {
+                'name': 'Aroma House',
+                'email': settings.DEFAULT_FROM_EMAIL
+            },
+            'to': [
+                {'email': email}
+            ],
+            'subject': 'Aroma House - Your OTP',
+            'textContent': (
                 f'Your Aroma House OTP is: {otp}\n\n'
                 'This OTP is valid for 5 minutes.\n'
                 'Do not share this OTP with anyone.'
-            ),
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[email],
-            fail_silently=False,
+            )
+        }
+
+        data = json.dumps(payload).encode('utf-8')
+
+        req = urllib.request.Request(
+            'https://api.brevo.com/v3/smtp/email',
+            data=data,
+            headers={
+                'accept': 'application/json',
+                'api-key': api_key,
+                'content-type': 'application/json'
+            },
+            method='POST'
         )
 
+        with urllib.request.urlopen(req, timeout=20) as response:
+            if response.status not in (200, 201, 202):
+                raise Exception(f'Brevo API returned {response.status}')
+
+    except urllib.error.HTTPError as e:
+        error_details = e.read().decode('utf-8', errors='replace')
+        print('BREVO API ERROR:', e.code, error_details)
+        return False, 'Unable to send OTP. Please try again.'
+
     except Exception as e:
-        print('BREVO SMTP ERROR:', str(e))
+        print('BREVO API ERROR:', str(e))
         return False, 'Unable to send OTP. Please try again.'
 
     current_time = timezone.now().timestamp()
@@ -76,7 +115,6 @@ def send_otp(request, email, purpose):
     request.session.modified = True
 
     return True, 'OTP sent successfully.'
-
 
 # =====================================
 # VERIFY OTP HELPER
