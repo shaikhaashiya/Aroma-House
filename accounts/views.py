@@ -1,27 +1,24 @@
 
-from django.shortcuts import render, redirect
-from django.contrib.auth import login, logout
-from django.contrib.auth.models import User
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import AuthenticationForm, SetPasswordForm
-from django.utils import timezone
-from django.contrib import messages
-
-import json
-import os
 import secrets
 import hashlib
 import hmac
 
-from urllib.request import Request, urlopen
-from urllib.error import HTTPError, URLError
+from django.shortcuts import render, redirect
+from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth.models import User
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import SetPasswordForm
+from django.core.mail import send_mail
+from django.utils import timezone
+from django.conf import settings
+from django.contrib import messages
 
 from .forms import CustomRegisterForm
 from cafe.models import Order, Reservation, ContactMessage
 
 
 # =====================================
-# OTP SETTINGS
+# OTP SETTINGS - FORGOT PASSWORD ONLY
 # =====================================
 
 OTP_EXPIRY = 300
@@ -30,7 +27,7 @@ OTP_MAX_ATTEMPTS = 5
 
 
 # =====================================
-# SEND OTP HELPER - RESEND API
+# SEND OTP - BREVO SMTP
 # =====================================
 
 def send_otp(request, email, purpose):
@@ -38,8 +35,11 @@ def send_otp(request, email, purpose):
     session_key = f'{purpose}_otp'
     old_data = request.session.get(session_key)
 
-    if old_data:
-        elapsed = timezone.now().timestamp() - old_data['last_sent_at']
+    if old_data and old_data.get('email') == email:
+
+        elapsed = timezone.now().timestamp() - old_data.get(
+            'last_sent_at', 0
+        )
 
         if elapsed < OTP_RESEND_WAIT:
             return False, 'Please wait before requesting another OTP.'
@@ -47,52 +47,29 @@ def send_otp(request, email, purpose):
     otp = str(secrets.randbelow(900000) + 100000)
 
     try:
-        api_key = os.getenv('RESEND_API_KEY')
-
-        if not api_key:
-            raise Exception('RESEND_API_KEY is missing')
-
-        payload = {
-            'from': 'onboarding@resend.dev',
-            'to': [email],
-            'subject': 'Aroma House - Your OTP',
-            'text': (
+        send_mail(
+            subject='Aroma House - Your OTP',
+            message=(
                 f'Your Aroma House OTP is: {otp}\n\n'
                 'This OTP is valid for 5 minutes.\n'
                 'Do not share this OTP with anyone.'
-            )
-        }
-
-        req = Request(
-            'https://api.resend.com/emails',
-            data=json.dumps(payload).encode('utf-8'),
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-                "User-Agent": "AromaHouse/1.0"
-                },
-            method='POST'
+            ),
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[email],
+            fail_silently=False,
         )
 
-        with urlopen(req, timeout=15) as response:
-            if response.status not in (200, 201):
-                raise Exception('Email sending failed')
-
-    except HTTPError as e:
-        error_details = e.read().decode('utf-8', errors='replace')
-        print('RESEND HTTP ERROR:', error_details)
+    except Exception as e:
+        print('BREVO SMTP ERROR:', str(e))
         return False, 'Unable to send OTP. Please try again.'
 
-    except (URLError, Exception) as e:
-        print('RESEND ERROR:', str(e))
-        return False, 'Unable to send OTP. Please try again.'
+    current_time = timezone.now().timestamp()
 
     request.session[session_key] = {
         'email': email,
         'otp_hash': hashlib.sha256(otp.encode()).hexdigest(),
-        'expires_at': timezone.now().timestamp() + OTP_EXPIRY,
-        'last_sent_at': timezone.now().timestamp(),
+        'expires_at': current_time + OTP_EXPIRY,
+        'last_sent_at': current_time,
         'attempts': 0,
     }
 
@@ -115,22 +92,33 @@ def verify_otp(request, otp, purpose):
 
     current_time = timezone.now().timestamp()
 
-    if current_time > otp_data['expires_at']:
-        del request.session[session_key]
-        request.session.modified = True
+    if current_time > otp_data.get('expires_at', 0):
+        request.session.pop(session_key, None)
         return False, 'OTP expired. Please request a new OTP.'
 
-    if otp_data['attempts'] >= OTP_MAX_ATTEMPTS:
-        del request.session[session_key]
-        request.session.modified = True
+    if otp_data.get('attempts', 0) >= OTP_MAX_ATTEMPTS:
+        request.session.pop(session_key, None)
         return False, 'Maximum attempts reached. Please request a new OTP.'
 
-    entered_hash = hashlib.sha256(otp.encode()).hexdigest()
+    if not otp.isdigit() or len(otp) != 6:
 
-    if not hmac.compare_digest(entered_hash, otp_data['otp_hash']):
         otp_data['attempts'] += 1
         request.session[session_key] = otp_data
         request.session.modified = True
+
+        return False, 'Please enter a valid 6-digit OTP.'
+
+    entered_hash = hashlib.sha256(otp.encode()).hexdigest()
+
+    if not hmac.compare_digest(
+        entered_hash,
+        otp_data.get('otp_hash', '')
+    ):
+
+        otp_data['attempts'] += 1
+        request.session[session_key] = otp_data
+        request.session.modified = True
+
         return False, 'Invalid OTP. Please try again.'
 
     return True, 'OTP verified successfully.'
@@ -143,13 +131,19 @@ def verify_otp(request, otp, purpose):
 def register_view(request):
 
     if request.method == 'POST':
+
         form = CustomRegisterForm(request.POST)
 
         if form.is_valid():
+
             user = form.save()
             login(request, user)
 
-            messages.success(request, 'Registration successful!')
+            messages.success(
+                request,
+                'Registration successful!'
+            )
+
             return redirect('home')
 
     else:
@@ -161,29 +155,60 @@ def register_view(request):
 
 
 # =====================================
-# LOGIN
+# NORMAL LOGIN - USERNAME + PASSWORD
 # =====================================
 
 def login_view(request):
 
-    if request.method == 'POST':
-        form = AuthenticationForm(request, data=request.POST)
+    if request.user.is_authenticated:
+        return redirect('home')
 
-        if form.is_valid():
-            user = form.get_user()
+    if request.method == 'POST':
+
+        username = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+
+        # Find username without case sensitivity
+        existing_user = User.objects.filter(
+            username__iexact=username
+        ).first()
+
+        user = None
+
+        if existing_user:
+
+            # Authenticate using the actual saved username
+            user = authenticate(
+                request,
+                username=existing_user.username,
+                password=password
+            )
+
+        if user is not None:
+
             login(request, user)
 
-            messages.success(request, 'Login successful!')
+            messages.success(
+                request,
+                'Login successful! Welcome to Aroma House.'
+            )
+
             return redirect('home')
 
-        messages.error(request, 'Invalid email or password.')
+        messages.error(
+            request,
+            'Invalid username or password. Please try again or reset your password.'
+        )
 
-    else:
-        form = AuthenticationForm()
+        return render(
+            request,
+            'accounts/login.html',
+            {
+                'entered_username': username
+            }
+        )
 
-    return render(request, 'accounts/login.html', {
-        'form': form
-    })
+    return render(request, 'accounts/login.html')
 
 
 # =====================================
@@ -193,6 +218,7 @@ def login_view(request):
 def logout_view(request):
 
     logout(request)
+
     return redirect('home')
 
 
@@ -221,7 +247,11 @@ def dashboard_view(request):
         'contact_messages': contact_messages,
     }
 
-    return render(request, 'accounts/dashboard.html', context)
+    return render(
+        request,
+        'accounts/dashboard.html',
+        context
+    )
 
 
 # =====================================
@@ -234,77 +264,121 @@ def forgot_password_view(request):
 
         email = request.POST.get('email', '').strip()
 
-        try:
-            user = User.objects.get(email__iexact=email)
+        user = User.objects.filter(
+            email__iexact=email
+        ).first()
 
-        except User.DoesNotExist:
-            messages.error(request, 'No account found with this email.')
-            return render(request, 'accounts/forgot_password.html')
+        if not user:
 
-        success, message = send_otp(request, user.email, 'forgot')
+            messages.error(
+                request,
+                'No account found with this email.'
+            )
+
+            return render(
+                request,
+                'accounts/forgot_password.html'
+            )
+
+        success, message = send_otp(
+            request,
+            user.email,
+            'forgot'
+        )
 
         if success:
+
             request.session['forgot_user_id'] = user.id
+            request.session.pop('forgot_otp_verified', None)
+
             messages.success(request, message)
+
             return redirect('verify_forgot_password_otp')
 
         messages.error(request, message)
 
-    return render(request, 'accounts/forgot_password.html')
+    return render(
+        request,
+        'accounts/forgot_password.html'
+    )
 
 
 # =====================================
 # VERIFY FORGOT PASSWORD OTP
 # =====================================
 
-
 def verify_forgot_password_otp(request):
 
     user_id = request.session.get('forgot_user_id')
 
     if not user_id:
-        messages.error(request, 'Please request a new OTP.')
+
+        messages.error(
+            request,
+            'Please request a new OTP.'
+        )
+
         return redirect('forgot_password')
 
-    try:
-        user = User.objects.get(id=user_id)
-    except User.DoesNotExist:
+    user = User.objects.filter(
+        id=user_id
+    ).first()
+
+    if not user:
+
         request.session.pop('forgot_user_id', None)
+        request.session.pop('forgot_otp', None)
+        request.session.pop('forgot_otp_verified', None)
+
         return redirect('forgot_password')
 
-    # STEP 1: PASSWORD RESET
+    # =================================
+    # PASSWORD RESET STEP
+    # =================================
+
     if request.session.get('forgot_otp_verified'):
 
-        form = SetPasswordForm(user, request.POST or None)
+        form = SetPasswordForm(
+            user,
+            request.POST or None
+        )
+
+        if request.method == 'POST' and form.is_valid():
+
+            form.save()
+
+            request.session.pop('forgot_otp', None)
+            request.session.pop('forgot_user_id', None)
+            request.session.pop('forgot_otp_verified', None)
+
+            messages.success(
+                request,
+                'Password changed successfully. Please login.'
+            )
+
+            return redirect('login')
 
         if request.method == 'POST':
-
-            if form.is_valid():
-                form.save()
-
-                request.session.pop('forgot_otp', None)
-                request.session.pop('forgot_user_id', None)
-                request.session.pop('forgot_otp_verified', None)
-
-                messages.success(
-                    request,
-                    'Password changed successfully. Please login.'
-                )
-
-                return redirect('login')
 
             messages.error(
                 request,
                 'Please enter a valid new password.'
             )
 
-        return render(request, 'accounts/verify_otp.html', {
-            'step': 'password',
-            'form': form,
-            'email': user.email
-        })
+        return render(
+            request,
+            'accounts/verify_otp.html',
+            {
+                'step': 'password',
+                'form': form,
+                'email': user.email
+            }
+        )
 
-    # STEP 2: RESEND OTP
+    # =================================
+    # RESEND FORGOT PASSWORD OTP
+    # =================================
+
     if request.method == 'POST' and request.POST.get('resend'):
 
         success, message = send_otp(
@@ -318,11 +392,18 @@ def verify_forgot_password_otp(request):
         else:
             messages.error(request, message)
 
-        return render(request, 'accounts/verify_otp.html', {
-            'email': user.email
-        })
+        return render(
+            request,
+            'accounts/verify_otp.html',
+            {
+                'email': user.email
+            }
+        )
 
-    # STEP 3: VERIFY OTP
+    # =================================
+    # VERIFY FORGOT PASSWORD OTP
+    # =================================
+
     if request.method == 'POST':
 
         otp = request.POST.get('otp', '').strip()
@@ -334,18 +415,27 @@ def verify_forgot_password_otp(request):
         )
 
         if success:
+
             request.session['forgot_otp_verified'] = True
 
             form = SetPasswordForm(user)
 
-            return render(request, 'accounts/verify_otp.html', {
-                'step': 'password',
-                'form': form,
-                'email': user.email
-            })
+            return render(
+                request,
+                'accounts/verify_otp.html',
+                {
+                    'step': 'password',
+                    'form': form,
+                    'email': user.email
+                }
+            )
 
         messages.error(request, message)
 
-    return render(request, 'accounts/verify_otp.html', {
-        'email': user.email
-    })
+    return render(
+        request,
+        'accounts/verify_otp.html',
+        {
+            'email': user.email
+        }
+    )

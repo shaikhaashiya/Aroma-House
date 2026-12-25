@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -210,12 +209,13 @@
             width: 100%;
             padding: 13px;
             border: 1px solid #5f8a4b;
+            background: white;
             color: #3f5f32;
             border-radius: 7px;
             font-size: 12px;
             font-weight: 600;
             text-align: center;
-            text-decoration: none;
+            cursor: pointer;
             transition: 0.3s;
         }
 
@@ -303,18 +303,20 @@
             <p class="message">{{ message }}</p>
         {% endfor %}
 
+        <!-- LOGIN WITH USERNAME AND PASSWORD -->
         <form method="POST">
             {% csrf_token %}
 
             <div class="field">
-                <label for="email">Email Address</label>
+                <label for="username">Username</label>
 
                 <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email address"
-                    autocomplete="email"
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    value="{{ entered_username|default:'' }}"
+                    autocomplete="username"
                     required
                 >
             </div>
@@ -364,6 +366,7 @@
     </div>
 
 </div>
+
 <script>
     function togglePassword(id, button) {
         const field = document.getElementById(id);
